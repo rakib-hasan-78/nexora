@@ -11,9 +11,13 @@ import useConfigLayout from "../../../CustomHooks/useConfigLayout/useConfigLayou
 const Header = () => {
   const {isGetConfig} = useConfigLayout();
   const marqueeNews = isGetConfig('marqueeNews')
+  const headerLogoSection = isGetConfig('headerLogoSection')
+  const primaryNav = isGetConfig('primaryNav')
   return (
     <div className="w-full flex flex-col items-center content-center">
     {/* first half of header */}
+    {
+      headerLogoSection &&
       <div className="3xs:max-w-full 3xl:max-w-7xl">
         {/**** logo ****/}
         <div className="w-full 3xs:h-16 2xs:h-20 sm:h-24 md:h-28 3xl:h-36 flex justify-center">
@@ -31,6 +35,8 @@ const Header = () => {
           <NewsDate />
         </div>
       </div>
+
+    }
       {/* second half of header */}
       {/* marquee */}
 
@@ -47,7 +53,7 @@ const Header = () => {
       {/* handling display content in routes */}
 
       {
-        marqueeNews &&
+      primaryNav &&
       <div className="3xs:w-full lg:w-9/12 h-20 flex items-center justify-end my-6 text-sm">
       <nav className="w-6/12 h-20 py-2 3xs:hidden lg:flex items-center p-1 text-neutral-700/65 font-light">
         <PrimaryNav />

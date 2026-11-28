@@ -11,6 +11,7 @@ const AuthenticationNav = () => {
             }
             {
                 <Link
+                to={`/auth/login`}
                 className='link-btn primary-bg-gradient'
                 >
                 login

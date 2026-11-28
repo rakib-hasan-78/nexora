@@ -6,9 +6,11 @@ import useConfigLayout from "../../CustomHooks/useConfigLayout/useConfigLayout";
 
 const MainLayout = () => {
   const {handleHeader, handleFooter} = useConfigLayout();
+
+  
   
   return (
-    <div className="w-full min-h-screen bg-primary-content flex flex-col content-center justify-between">
+    <div className={`w-full min-h-screen flex flex-col content-center justify-between bg-primary-content`}>
 
       <div className="w-full">
       {/* header */}

@@ -1,24 +1,42 @@
 import React from "react";
-import Header from '../../components/shared/Header/Header';
-import Footer from '../../components/shared/Footer/Footer';
-import { Outlet } from "react-router";
+import Header from "../../components/shared/Header/Header";
+import Footer from "../../components/shared/Footer/Footer";
+import { Outlet, useLocation } from "react-router";
+import useConfigLayout from "../../CustomHooks/useConfigLayout/useConfigLayout";
 
 const AuthLayout = () => {
+  const location = useLocation();
+  const { handleHeader, handleFooter } = useConfigLayout();
+
   return (
-    <div className="w-full min-h-screen bg-primary-content flex flex-col content-center justify-between">
-      <div className="w-full">
-        {/* header */}
-        <header>
-            <Header />
+    <div
+      className={`
+        w-full min-h-screen flex flex-col
+        ${
+          location.pathname === "/auth/dashboard"
+            ? "dashboard-bg"
+            : "bg-primary-content"
+        }
+      `}
+    >
+      {/* Header */}
+      {handleHeader && (
+        <header className="w-full">
+          <Header />
         </header>
-      </div>
-      <main className="3xl:w-11/12 mx-auto flex-1 mt-5">
+      )}
+
+      {/* Main Content */}
+      <main className="w-full flex-1 flex items-center justify-center px-4 py-5">
         <Outlet />
       </main>
-      {/* footer */}
-      <footer className="w-full">
-        <Footer />
-      </footer>
+
+      {/* Footer */}
+      {handleFooter && (
+        <footer className="w-full">
+          <Footer />
+        </footer>
+      )}
     </div>
   );
 };

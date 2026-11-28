@@ -11,6 +11,9 @@ import NewsDetails from "../components/basic/NewsDetails/NewsDetails";
 import Authentication from "../pages/Authentication/Authentication";
 import CustomData from "../CustomHooks/CustomData/CustomData";
 import Dashboard from './../pages/Dashboard/Dashboard';
+import Settings from "../components/DashboardItems/Settings/Settings";
+import Registration from "../components/basic/Registration/Registration";
+import LoginAuthentication from "../components/DashboardItems/LoginAuthentication/LoginAuthentication";
 
 
 
@@ -58,6 +61,7 @@ const router = createBrowserRouter([
         handle: {
           handleFooter: false,
           marqueeNews: false,
+          primaryNav: false,
         },
       },
     ],
@@ -71,23 +75,42 @@ const router = createBrowserRouter([
     children:[
         {
             index:true,
-            element: <p>auth</p>
+            Component: Registration,
         },
         {
-            path:'login',
-            element: <p>auth login</p>
-
+            path:'registration',
+            Component: Registration,
         },
         {
-            path:'register',
-            element: <p>auth reg</p>
+          path:'login',
+          Component:LoginAuthentication,
         },
         {
             path:'dashboard',
             element: 
             <CustomData>
               <Dashboard />
-            </CustomData>
+            </CustomData>,
+            handle:{
+              handleHeader:true,
+              headerLogoSection:false,
+              marqueeNews:false,
+              primaryNav: false,
+              isCta:false,
+              isFooterLinks: false,
+              isBorder:false,
+            }
+        },
+        {
+          path:'settings',
+          element: <Settings/>,
+          handle:{
+            handleHeader:false,
+            isCta: false,
+            isFooterLinks: false,
+            isBorder:false,
+
+          }
         }
     ]
   },

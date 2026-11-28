@@ -4,7 +4,7 @@ import DashboardLayout from './../../layouts/DashboardLayout/DashboardLayout';
 
 const Dashboard = () => {
     return (
-        <div>
+        <div className='w-full'>
           <DashboardLayout />
         </div>
     );
