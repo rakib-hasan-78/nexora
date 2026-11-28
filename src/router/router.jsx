@@ -14,6 +14,7 @@ import Dashboard from './../pages/Dashboard/Dashboard';
 import Settings from "../components/DashboardItems/Settings/Settings";
 import Registration from "../components/basic/Registration/Registration";
 import LoginAuthentication from "../components/DashboardItems/LoginAuthentication/LoginAuthentication";
+import ErrorPage from "../components/basic/Error/ErrorPage/ErrorPage";
 
 
 
@@ -23,11 +24,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
-    errorElement: (
-      <p>
-        error... <button type="button">return</button>{" "}
-      </p>
-    ),
+    errorElement:<ErrorPage/>,
     children: [
       {
         index: true,
