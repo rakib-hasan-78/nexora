@@ -1,9 +1,7 @@
 import React, { createContext, useContext } from "react";
 import { useState } from "react";
-import {
-  matchedNews,
-  uniqueNewsHandler,
-} from "../../utilities/customDataHandlers/customDataHandlers";
+import { addReadNewsHandler, matchedNews, multiNewsHandler, removeItemHandler } from './../../utilities/customDataHandlers/customDataHandlers';
+
 
 const CustomDataManagement = createContext();
 export const useCustomData = () => useContext(CustomDataManagement);
@@ -13,37 +11,48 @@ const CustomData = ({ children }) => {
   const [read, setRead] = useState([]);
   const [share, setShare] = useState([]);
 
-  //   bookmark handler
-  const bookmarkHandler = (news) => {
-    //**  check if the news already in selected bookmark
-    const matchedBookmark = matchedNews(bookmark, news);
 
-    if (matchedBookmark) return false;
-
-    setBookmark((prev) => [...prev, news]);
+// ** match data handler
+  const matchedBookmarkHandler = (news)=>{
+    matchedNews(bookmark, news)
     return true;
-  };
+  }
+// ** bookmark handler
+  const bookmarkHandler = (news)=>{
 
-  //** reading handler
-  const readingHandler = (news) => {
-    uniqueNewsHandler(read, setRead, news);
-  };
+      addReadNewsHandler(
+        bookmark, 
+        news, 
+        setBookmark
+      )
+      return true;
+  }
+  // ** reading handler 
+  const readingHandler = (news)=>
+    multiNewsHandler(read, news, setRead);
 
-  // ** sharing handler
+  // ** share handler 
 
-  const sharingHandler = (news) => {
-    uniqueNewsHandler(share, setShare, news);
-  };
+  const shareHandler = news=>
+    multiNewsHandler(share, news, setShare);
 
-  const value = {
-    bookmark,
-    read,
-    share,
+  // ** remove handler
+
+  const removeDataHandler = (currentData, news, setData)=>{
+    return removeItemHandler(currentData, news, setData)
+  }
+
+  
+  const value ={
+    matchedBookmarkHandler,
+    removeDataHandler,
     bookmarkHandler,
     readingHandler,
-    sharingHandler,
+    shareHandler,
+    bookmark,
+    read,
+    share
   };
-
   return (
     <CustomDataManagement.Provider value={value}>
       {children}
