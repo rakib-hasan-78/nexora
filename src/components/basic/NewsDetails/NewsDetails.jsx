@@ -11,6 +11,9 @@ import HomeLeftBar from "../../shared/HomeLeftBar/HomeLeftBar";
 import Card from "./../Card/Card";
 
 import { data } from "../../../../public/allData/allData";
+import { FaReadme } from "react-icons/fa6";
+import { IoBookmarkSharp } from "react-icons/io5";
+import { CiShare2 } from "react-icons/ci";
 
 const NewsDetails = () => {
   const navigate = useNavigate();
@@ -104,8 +107,24 @@ const NewsDetails = () => {
                     <span className="text-xs 2xs:text-sm sm:text-base text-stone-600/70">
                       {author.name}
                     </span>
-
+                    <button 
+                    title="save to read" 
+                    className="btn  btn-circle ring-1 ring-secondary hover:ring-white bg-transparent hover:bg-secondary text-secondary hover:text-white text-xl  scale-100 hover:scale-125 transition-all ease-in-out delay-150">
+                      <FaReadme />
+                    </button>     
+                    <button 
+                    title="add to bookmark" 
+                    className="btn  btn-circle ring-1 ring-secondary hover:ring-white bg-transparent hover:bg-secondary text-secondary hover:text-white text-xl  scale-100 hover:scale-125 transition-all ease-in-out delay-150">
+                      <IoBookmarkSharp />
+                    </button>
+                    <button 
+                    title="share the news" 
+                    className="btn  btn-circle ring-1 ring-secondary hover:ring-white bg-transparent hover:bg-secondary text-secondary hover:text-white text-xl  scale-100 hover:scale-125 transition-all ease-in-out delay-150">
+                      <CiShare2 />
+                    </button>
+                         
                   </div>
+                  
 
                   {/* Article content */}
                   <div className="w-full pt-5 2xs:pt-6 sm:pt-7">
