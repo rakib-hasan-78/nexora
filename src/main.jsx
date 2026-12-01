@@ -4,12 +4,15 @@ import './index.css';
 import { RouterProvider } from 'react-router';
 import router from './router/router';
 import CustomData from './CustomHooks/CustomData/CustomData';
+import { ToastContainer } from 'react-toastify';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
   <CustomData>
-    <RouterProvider router={router}/>   
+    <RouterProvider router={router}/>
+    <ToastContainer/>   
   </CustomData>
   </StrictMode>
 );
+
 

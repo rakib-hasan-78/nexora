@@ -14,6 +14,8 @@ import { data } from "../../../../public/allData/allData";
 import { FaReadme } from "react-icons/fa6";
 import { IoBookmarkSharp } from "react-icons/io5";
 import { CiShare2 } from "react-icons/ci";
+import { useCustomData } from "../../../CustomHooks/CustomData/CustomData";
+import { toast } from "react-toastify";
 
 const NewsDetails = () => {
   const navigate = useNavigate();
@@ -27,6 +29,8 @@ const NewsDetails = () => {
     tags = [],
   } = articleData;
 
+  const {bookmark, bookmarkHandler} = useCustomData()
+
   const mainData = use(data);
 
   // Related news based on common tags
@@ -37,6 +41,23 @@ const NewsDetails = () => {
         item?.tags?.some((tag) => tags.includes(tag))
     )
     .slice(0, 4);
+
+    const bookMarkHandler = (e)=>{
+      e.preventDefault();
+      const bookMarkItem = bookmarkHandler(mainData)
+      if (bookMarkItem==='added') {
+          toast.success(`news added to bookmark list!`,{
+            position:'top-center'
+          })
+          return
+      }
+      else{
+        toast.info(`news removed from bookmark list!`,{
+          position:'top-center'
+        })
+        return
+      }
+    }
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -110,9 +131,10 @@ const NewsDetails = () => {
                     <button 
                     title="save to read" 
                     className="btn  btn-circle ring-1 ring-secondary hover:ring-white bg-transparent hover:bg-secondary text-secondary hover:text-white text-xl  scale-100 hover:scale-125 transition-all ease-in-out delay-150">
-                      <FaReadme />
+                    <FaReadme />
                     </button>     
-                    <button 
+                    <button
+                    onClick={bookMarkHandler} 
                     title="add to bookmark" 
                     className="btn  btn-circle ring-1 ring-secondary hover:ring-white bg-transparent hover:bg-secondary text-secondary hover:text-white text-xl  scale-100 hover:scale-125 transition-all ease-in-out delay-150">
                       <IoBookmarkSharp />

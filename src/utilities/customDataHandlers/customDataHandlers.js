@@ -1,10 +1,10 @@
 
 
 export const matchedNews =(currentData, news)=>{
-    const matchedDta = currentData.find(item=>
+    const matchedData = currentData.find(item=>
         item?.id === news?.id 
     )
-    return matchedDta;
+    return matchedData;
 }
 
 export const multiNewsHandler =(currentData, news, setData)=>{
@@ -18,19 +18,26 @@ export const multiNewsHandler =(currentData, news, setData)=>{
             currentItem 
         )
         setData(matchedItem);
-        return true;
+        return 'increased';
     }
     setData([...currentData, {...news, quantity:1}])
-    return true
+    return 'added'
 }
 
 export const addReadNewsHandler = (currentData, news, setData)=>{
     const productItem = matchedNews(currentData, news);
     if (!productItem) {
         setData([...currentData, news])
-        return true;
+        return 'added';
     }
-    return false; 
+    else {
+        const matchedItem = currentData.filter(
+            item =>
+                item?.id !== news?.id
+        )
+        setData(matchedItem)
+        return 'remove'
+    }
 }
 
 export const removeItemHandler = (currentData, news, setData)=>{
@@ -39,8 +46,13 @@ export const removeItemHandler = (currentData, news, setData)=>{
             item?.id !== news?.id 
     )
     setData(matchedData);
-    return true;
+    return 'success';
 
+}
+
+export const removeAllHandler = setData=>{
+    setData([])
+    return 'success'
 }
 
 

@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from "react";
 import { useState } from "react";
-import { addReadNewsHandler, matchedNews, multiNewsHandler, removeItemHandler } from './../../utilities/customDataHandlers/customDataHandlers';
+import { addReadNewsHandler, matchedNews, multiNewsHandler, removeAllHandler, removeItemHandler } from './../../utilities/customDataHandlers/customDataHandlers';
 
 
 const CustomDataManagement = createContext();
@@ -10,22 +10,23 @@ const CustomData = ({ children }) => {
   const [bookmark, setBookmark] = useState([]);
   const [read, setRead] = useState([]);
   const [share, setShare] = useState([]);
+  console.log(bookmark.length)
 
+  // ** matched news handler
 
-// ** match data handler
-  const matchedBookmarkHandler = (news)=>{
-    matchedNews(bookmark, news)
-    return true;
+  const matchedBookmarkHandler =( news)=>{
+    return matchedNews(bookmark, news)
   }
+
 // ** bookmark handler
   const bookmarkHandler = (news)=>{
 
-      addReadNewsHandler(
+      return addReadNewsHandler(
         bookmark, 
         news, 
         setBookmark
-      )
-      return true;
+      );
+      
   }
   // ** reading handler 
   const readingHandler = (news)=>
@@ -39,12 +40,19 @@ const CustomData = ({ children }) => {
   // ** remove handler
 
   const removeDataHandler = (currentData, news, setData)=>{
-    return removeItemHandler(currentData, news, setData)
+     removeItemHandler(currentData, news, setData)
+  }
+
+  // ** remove all handler 
+
+  const removeAllDataHandler = (setData)=>{
+    removeAllHandler(setData)
   }
 
   
   const value ={
     matchedBookmarkHandler,
+    removeAllDataHandler,
     removeDataHandler,
     bookmarkHandler,
     readingHandler,

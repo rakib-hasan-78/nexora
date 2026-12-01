@@ -4,9 +4,40 @@ import { CiBookmark, CiShare2 } from "react-icons/ci";
 import { Link } from "react-router";
 import Rating from './../Rating/Rating';
 import { MdRemoveRedEye } from "react-icons/md";
+import { useCustomData } from "../../../CustomHooks/CustomData/CustomData";
+import { toast } from "react-toastify";
+
 const Card = ({ data, styleClass }) => {
+  ;
+  const {bookmark, bookmarkHandler,matchedBookmarkHandler } = useCustomData();
   const { title, thumbnail_url, author, details, rating, total_view, id } = data;
   const date = new Date(author.published_date);
+
+  // ** checking matched data
+  const isMatched = matchedBookmarkHandler(data)
+  console.log({
+  cardId: data.id,
+  bookmarkIds: bookmark.map(item => item.id),
+  isMatched
+});
+
+  // ** bookmark handler
+  const bookmarkDataHandler =(e)=>{
+    e.preventDefault();
+    const bookmarkData = bookmarkHandler(data);
+    if (bookmarkData ==='added') {
+        toast.success('news added to bookmark list!',{
+          position:'top-center'
+        })
+        return
+    } else{
+      toast.info('news removed from bookmark list!',{
+        position:'top-center'
+      })
+      return;
+    }
+  }
+
   return (
     <div className={`w-full h-125  flex flex-col items-center justify-center shadow-2xl hover:shadow-2xs ${styleClass} `}>
       {/* card header */}
@@ -25,7 +56,13 @@ const Card = ({ data, styleClass }) => {
           </div>
         </div>
         <div className="3xs:w-2/12 lg:w-3/12 flex 3xs:flex-col lg:flex-row  3xs:items-start lg:items-center justify-end z-30 3xs:-space-y-4 lg:space-y-0 ">
-          <button className="btn btn-circle bg-transparent border-none shadow-none text-stone-300 cursor-pointer">
+          <button
+          onClick={bookmarkDataHandler}
+           className={`btn btn-circle bg-transparent border-none shadow-none transition ease-in delay-100 ${isMatched ?
+           'text-red-500 font-bold'
+           :
+           'text-stone-300 font-light'
+           } cursor-pointer`}>
             <CiBookmark />
           </button>
           <button className="btn btn-circle bg-transparent border-none shadow-none text-stone-300 cursor-pointer">
