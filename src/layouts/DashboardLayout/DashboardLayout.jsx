@@ -23,8 +23,9 @@ const NewsActivityCard = lazy(() =>
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
-  const {bookmark=[]} = useCustomData()
+  const {bookmark=[], read=[], share=[], removeDataHandler, setBookmark,setRead, setShare} = useCustomData()
   console.log(bookmark.length, typeof bookmark);
+
   const mobileNavigation = [
     {
       name: "Overview",
@@ -284,7 +285,7 @@ const DashboardLayout = () => {
                     <Suspense fallback={<NewsCardSkeleton />}>
                       <PieChartData
                         sharedNews={45}
-                        savedNews={30}
+                        savedNews={bookmark.length}
                         readNews={125}
                       />
                     </Suspense>
@@ -332,6 +333,7 @@ const DashboardLayout = () => {
                       <NewsActivityCard
                         image={item.image_url}
                         title={item.title}
+                        onRemove={()=> removeDataHandler(bookmark, item, setBookmark)}
                         type="saved"
                       />
                     </Suspense>

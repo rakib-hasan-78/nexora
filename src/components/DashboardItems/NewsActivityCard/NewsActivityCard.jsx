@@ -1,6 +1,7 @@
 import React from "react";
 import { FaShareAlt, FaBookmark, FaBookOpen, FaTrashAlt } from "react-icons/fa";
 
+
 const NewsActivityCard = ({
   image,
   title,
@@ -8,6 +9,7 @@ const NewsActivityCard = ({
   count = 0,
   onRemove,
 }) => {
+
   const activity = {
     shared: {
       label: "times shared",
@@ -66,7 +68,7 @@ const NewsActivityCard = ({
         type="button"
         onClick={onRemove}
         aria-label={`Remove ${title}`}
-        className="shrink-0 p-2 rounded-lg text-red-500 hover:bg-red-50 active:scale-95 transition-all duration-200"
+        className="shrink-0 p-2 rounded-lg text-red-500 hover:bg-red-50 active:scale-95 transition-all duration-200 cursor-pointer"
       >
         <FaTrashAlt />
       </button>

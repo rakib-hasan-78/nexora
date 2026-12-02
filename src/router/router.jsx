@@ -9,7 +9,6 @@ import Sports from "../pages/Sports/Sports";
 import Contact from "../pages/Contact/Contact";
 import NewsDetails from "../components/basic/NewsDetails/NewsDetails";
 import Authentication from "../pages/Authentication/Authentication";
-import CustomData from "../CustomHooks/CustomData/CustomData";
 import Dashboard from './../pages/Dashboard/Dashboard';
 import Settings from "../components/DashboardItems/Settings/Settings";
 import Registration from "../components/basic/Registration/Registration";

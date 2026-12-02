@@ -34,7 +34,7 @@ const CustomData = ({ children }) => {
 
   // ** share handler 
 
-  const shareHandler = news=>
+  const  shareHandler= news=>
     multiNewsHandler(share, news, setShare);
 
   // ** remove handler
@@ -57,6 +57,9 @@ const CustomData = ({ children }) => {
     bookmarkHandler,
     readingHandler,
     shareHandler,
+    setBookmark,
+    setRead,
+    setShare,
     bookmark,
     read,
     share

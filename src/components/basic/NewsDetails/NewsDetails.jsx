@@ -27,9 +27,10 @@ const NewsDetails = () => {
     author,
     details,
     tags = [],
+    id
   } = articleData;
 
-  const {bookmark, bookmarkHandler} = useCustomData()
+  const {bookmark, bookmarkHandler, share, shareHandler} = useCustomData()
 
   const mainData = use(data);
 
@@ -44,7 +45,7 @@ const NewsDetails = () => {
 
     const bookMarkHandler = (e)=>{
       e.preventDefault();
-      const bookMarkItem = bookmarkHandler(mainData)
+      const bookMarkItem = bookmarkHandler(articleData)
       if (bookMarkItem==='added') {
           toast.success(`news added to bookmark list!`,{
             position:'top-center'
@@ -53,6 +54,29 @@ const NewsDetails = () => {
       }
       else{
         toast.info(`news removed from bookmark list!`,{
+          position:'top-center'
+        })
+        return
+      }
+    }
+
+    const dataShareNewsHandler =(e)=>{
+      e.preventDefault();
+      const sharedItem = shareHandler(articleData);
+      const shortTitle = title.split(' ').slice(0, 3).join(' ');
+      const sharedNumber = (share.find(item=>item.id === id)?.quantity ?? 0)+1
+      if (sharedItem==='increased') {
+        toast.info(`${shortTitle}... shared ${sharedNumber} times`, {
+          position:'top-center'
+        })
+        return
+      } else if (sharedItem==='added') {
+        toast.success(`${shortTitle}... shared successfully!`,{
+          position:'top-center'
+        })
+        return
+      } else {
+        toast.error(`something went wrong!`,{
           position:'top-center'
         })
         return
@@ -140,6 +164,7 @@ const NewsDetails = () => {
                       <IoBookmarkSharp />
                     </button>
                     <button 
+                    onClick={dataShareNewsHandler}
                     title="share the news" 
                     className="btn  btn-circle ring-1 ring-secondary hover:ring-white bg-transparent hover:bg-secondary text-secondary hover:text-white text-xl  scale-100 hover:scale-125 transition-all ease-in-out delay-150">
                       <CiShare2 />

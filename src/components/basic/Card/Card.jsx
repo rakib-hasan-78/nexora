@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 
 const Card = ({ data, styleClass }) => {
   ;
-  const {bookmark, bookmarkHandler,matchedBookmarkHandler } = useCustomData();
+  const {bookmark, share ,bookmarkHandler,matchedBookmarkHandler, shareHandler } = useCustomData();
   const { title, thumbnail_url, author, details, rating, total_view, id } = data;
   const date = new Date(author.published_date);
 
@@ -35,6 +35,32 @@ const Card = ({ data, styleClass }) => {
         position:'top-center'
       })
       return;
+    }
+  }
+  
+  // ** share handler
+
+  const shareDataHandler =(e)=>{
+    e.preventDefault();
+    const sharedData= shareHandler(data);
+    const toastTile = title.split(' ').slice(0, 4).join(' ');
+    const sharedNumber = (share.find(item=>item.id===id)?.quantity ?? 0)+1
+    if (sharedData==='increased') {
+      toast.success(`${toastTile}... shared ${sharedNumber} times!`,{
+        position:'top-center'
+      })
+      return
+    }
+    else if(sharedData==='added'){
+      toast.info(`${toastTile}... shared!`,{
+        position:'top-center'
+      })
+      return
+    } else {
+      toast.error(`something went wrong!`,{
+        position:'top-center'
+      })
+      return
     }
   }
 
@@ -65,7 +91,9 @@ const Card = ({ data, styleClass }) => {
            } cursor-pointer`}>
             <CiBookmark />
           </button>
-          <button className="btn btn-circle bg-transparent border-none shadow-none text-stone-300 cursor-pointer">
+          <button
+          onClick={shareDataHandler} 
+          className="btn btn-circle bg-transparent border-none shadow-none text-stone-300 cursor-pointer">
             <CiShare2 />
           </button>
         </div>
