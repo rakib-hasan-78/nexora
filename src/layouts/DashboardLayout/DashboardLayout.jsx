@@ -10,6 +10,7 @@ import ErrorBoundary from "../../components/basic/Error/ErrorBoundary/ErrorBound
 import CardErrorFallback from "../../components/basic/Error/CardErrorFallback/CardErrorFallback";
 import NewsCardSkeleton from "../../components/Skeletons/NewsCardSkeleton/NewsCardSkeleton";
 import { useNavigate } from "react-router";
+import { useCustomData } from "../../CustomHooks/CustomData/CustomData";
 
 const PieChartData = lazy(() =>
   import("../../components/DashboardItems/PieChartData/PieChartData")
@@ -22,6 +23,8 @@ const NewsActivityCard = lazy(() =>
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
+  const {bookmark=[]} = useCustomData()
+  console.log(bookmark.length, typeof bookmark);
   const mobileNavigation = [
     {
       name: "Overview",
@@ -44,6 +47,7 @@ const DashboardLayout = () => {
       target: "#read-news",
     },
   ];
+
 
   return (
     <div className="w-full min-h-screen">
@@ -322,12 +326,12 @@ const DashboardLayout = () => {
                 flex flex-col items-center
                 gap-3 3xs:gap-4 sm:gap-5
               ">
-                {[1, 2].map((item) => (
-                  <ErrorBoundary key={item} fallback={<CardErrorFallback />}>
+                {bookmark.map((item) => (
+                  <ErrorBoundary key={item.id} fallback={<CardErrorFallback />}>
                     <Suspense fallback={<NewsCardSkeleton />}>
                       <NewsActivityCard
-                        image={demo}
-                        title="Example saved news article"
+                        image={item.image_url}
+                        title={item.title}
                         type="saved"
                       />
                     </Suspense>

@@ -85,9 +85,7 @@ const router = createBrowserRouter([
         {
             path:'dashboard',
             element: 
-            <CustomData>
-              <Dashboard />
-            </CustomData>,
+              <Dashboard />,
             handle:{
               handleHeader:true,
               headerLogoSection:false,
