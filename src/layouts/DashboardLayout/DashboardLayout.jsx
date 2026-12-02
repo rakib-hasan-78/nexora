@@ -23,7 +23,7 @@ const NewsActivityCard = lazy(() =>
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
-  const {bookmark=[], read=[], share=[], removeDataHandler, setBookmark,setRead, setShare} = useCustomData()
+  const {bookmark=[], read=[], share=[], removeDataHandler, setBookmark,setRead, setShare, readingHandler} = useCustomData()
   console.log(bookmark.length, typeof bookmark);
 
   const mobileNavigation = [
@@ -284,9 +284,9 @@ const DashboardLayout = () => {
                   <ErrorBoundary fallback={<CardErrorFallback />}>
                     <Suspense fallback={<NewsCardSkeleton />}>
                       <PieChartData
-                        sharedNews={45}
+                        sharedNews={share.length}
                         savedNews={bookmark.length}
-                        readNews={125}
+                        readNews={read.length}
                       />
                     </Suspense>
                   </ErrorBoundary>
@@ -375,14 +375,15 @@ const DashboardLayout = () => {
                 flex flex-col items-center
                 gap-3 3xs:gap-4 sm:gap-5
               ">
-                {[1, 2].map((item) => (
-                  <ErrorBoundary key={item} fallback={<CardErrorFallback />}>
+                {share.map((item) => (
+                  <ErrorBoundary key={item.id} fallback={<CardErrorFallback />}>
                     <Suspense fallback={<NewsCardSkeleton />}>
                       <NewsActivityCard
-                        image={demo}
-                        title="Example shared news article"
+                        image={item.image_url}
+                        title={item.title}
                         type="shared"
-                        count={45}
+                        count={item.quantity}
+                        onRemove={()=>removeDataHandler(share, item, setShare)}
                       />
                     </Suspense>
                   </ErrorBoundary>
@@ -423,14 +424,15 @@ const DashboardLayout = () => {
                 flex flex-col items-center
                 gap-3 3xs:gap-4 sm:gap-5
               ">
-                {[1, 2].map((item) => (
-                  <ErrorBoundary key={item} fallback={<CardErrorFallback />}>
+                {read.map((item) => (
+                  <ErrorBoundary key={item.id} fallback={<CardErrorFallback />}>
                     <Suspense fallback={<NewsCardSkeleton />}>
                       <NewsActivityCard
-                        image={demo}
-                        title="Example read news article"
+                        image={item.image_url}
+                        title={item.title}
                         type="read"
-                        count={125}
+                        count={item.quantity}
+                        onRemove={()=>removeDataHandler(read,item,setRead)}
                       />
                     </Suspense>
                   </ErrorBoundary>

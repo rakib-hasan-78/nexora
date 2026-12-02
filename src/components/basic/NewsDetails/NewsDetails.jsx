@@ -30,7 +30,8 @@ const NewsDetails = () => {
     id
   } = articleData;
 
-  const {bookmark, bookmarkHandler, share, shareHandler} = useCustomData()
+  const {bookmarkHandler, share, shareHandler, readingHandler, read
+  } = useCustomData()
 
   const mainData = use(data);
 
@@ -82,6 +83,31 @@ const NewsDetails = () => {
         return
       }
     }
+    
+   const readingNewsHandler =(e)=>{
+    e.preventDefault();
+    const shortTitle = title.split(' ').slice(0,4).join(' ');
+    const postedTimes = (read.find(item=> item?.id === articleData.id)?.quantity ?? 0)+1
+
+
+    const readItem = readingHandler(articleData);
+    if (readItem==='increased') {
+      toast.info(`${shortTitle}... read ${postedTimes} times!`,{
+        position:'top-center'
+      })
+      return
+    } else if (readItem==='added') {
+      toast.success(`${shortTitle}... reading completed!!`,{
+        position:'top-center'
+      })
+      return
+    } else {
+      toast.error('something went wrong',{
+        position:'top-center'
+      })
+      return
+    }
+   } 
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -152,7 +178,8 @@ const NewsDetails = () => {
                     <span className="text-xs 2xs:text-sm sm:text-base text-stone-600/70">
                       {author.name}
                     </span>
-                    <button 
+                    <button
+                    onClick={readingNewsHandler} 
                     title="save to read" 
                     className="btn  btn-circle ring-1 ring-secondary hover:ring-white bg-transparent hover:bg-secondary text-secondary hover:text-white text-xl  scale-100 hover:scale-125 transition-all ease-in-out delay-150">
                     <FaReadme />
