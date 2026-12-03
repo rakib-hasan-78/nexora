@@ -22,6 +22,8 @@ const NewsActivityCard = lazy(
     import("../../components/DashboardItems/NewsActivityCard/NewsActivityCard"),
 );
 
+
+
 const DashboardLayout = () => {
   const navigate = useNavigate();
 
@@ -356,7 +358,7 @@ const DashboardLayout = () => {
                 >
                   Saved News
                 </h3>
-                {share.length > 0 && (
+                {bookmark.length > 1 && (
                   <button
                     onClick={() => setBookmark([])}
                     className="
@@ -439,7 +441,7 @@ const DashboardLayout = () => {
               >
                 Shared News
               </h3>
-              {share.length > 0 && (
+              {share.length > 1 && (
                   <button
                     onClick={() => setShare([])}
                     className="
@@ -525,7 +527,7 @@ const DashboardLayout = () => {
                 Read News
               </h3>
 
-              {read.length > 0 && (
+              {read.length > 1 && (
                   <button
                     onClick={() => setRead([])}
                     className="

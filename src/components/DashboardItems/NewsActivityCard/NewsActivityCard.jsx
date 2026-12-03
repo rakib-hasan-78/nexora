@@ -1,6 +1,6 @@
 import React from "react";
 import { FaShareAlt, FaBookmark, FaBookOpen, FaTrashAlt } from "react-icons/fa";
-
+import demoImage from '../../../assets/defaultNews.jpg';
 
 const NewsActivityCard = ({
   image,
@@ -36,6 +36,7 @@ const NewsActivityCard = ({
       <div className="w-16 h-16 2xs:w-20 2xs:h-20 shrink-0 overflow-hidden rounded-lg">
         <img
           src={image}
+          onError={(event)=>event.currentTarget.src = demoImage}
           alt={title}
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
