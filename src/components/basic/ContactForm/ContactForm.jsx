@@ -1,7 +1,15 @@
 
 import React from "react";
+import useDataPicker from './../../../CustomHooks/useDataPicker/useDataPicker';
 
 const ContactForm = () => {
+  const [data, setData, dataHandler, reset] = useDataPicker({
+    name:'',
+    email:'',
+    message:'',
+    checked:false
+    
+  })
   return (
     <div className="w-full min-w-0 flex items-center justify-center">
 
@@ -20,9 +28,14 @@ const ContactForm = () => {
           <input
             id="contact-name"
             type="text"
+            name="name"
             className="glass-effect w-full min-w-0 p-2.5 2xs:p-3 sm:p-3.5 text-xs 2xs:text-sm sm:text-base"
             placeholder="Type here"
           />
+
+          <div className="w-full flex py-1.5">
+            <span className="text-pink-600 font-semibold text-sm uppercase pl-2">kkknnjnjnjk</span>
+          </div>
 
         </div>
 
@@ -57,6 +70,7 @@ const ContactForm = () => {
 
             <input
               id="contact-email"
+              name="email"
               className="flex-1 w-full min-w-0 bg-transparent outline-none text-xs 2xs:text-sm sm:text-base z-10"
               type="email"
               placeholder="mail@site.com"
@@ -65,8 +79,8 @@ const ContactForm = () => {
 
           </div>
 
-          <div className="validator-hint hidden text-zinc-300 text-xs 2xs:text-sm">
-            Enter valid email address
+           <div className="w-full flex py-1.5">
+            <span className="text-pink-600 font-semibold text-sm pl-2">kkknnjnjnjk</span>
           </div>
 
         </div>
@@ -83,6 +97,7 @@ const ContactForm = () => {
 
           <textarea
             id="contact-message"
+            name="message"
             className="glass-effect w-full min-w-0 min-h-28 2xs:min-h-32 sm:min-h-36 p-2.5 2xs:p-3 sm:p-3.5 text-xs 2xs:text-sm sm:text-base"
             placeholder="Write your message here..."
           ></textarea>
@@ -90,17 +105,25 @@ const ContactForm = () => {
         </div>
 
         {/* Terms and conditions */}
-        <div className="w-full flex items-center gap-2">
+        <div className="w-full flex flex-col">
 
+          <div className="flex items-center gap-2">
           <input
+            name="checked"
             type="checkbox"
-            defaultChecked
             className="checkbox checkbox-secondary checkbox-xs 2xs:checkbox-sm shrink-0"
           />
 
           <span className="text-zinc-300 text-xs 2xs:text-sm">
             accept T&C
           </span>
+
+          </div>
+
+
+           <div className="w-full flex py-1.5">
+            <span className="text-pink-600 font-normal pl-5 text-xs">kkknnjnjnjk</span>
+          </div>
 
         </div>
 

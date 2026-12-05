@@ -2,6 +2,7 @@
 import nameValidation from './../nameValidation/nameValidation';
 import emailValidation from './../emailValidation/emailValidation';
 import passwordValidation from './../passwordValidation/passwordValidation';
+
 const validator = (name, email, password) => {
     return {
         name: nameValidation(name),
