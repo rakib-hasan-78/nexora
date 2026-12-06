@@ -12,4 +12,4 @@ const validator = (name, email, password) => {
 };
 export default validator;
 
-geee kagvgcv
+

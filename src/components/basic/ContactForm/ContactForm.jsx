@@ -1,6 +1,9 @@
 
 import React from "react";
 import useDataPicker from './../../../CustomHooks/useDataPicker/useDataPicker';
+import useErrors from "../../../CustomHooks/useErrors/useErrors";
+import validator from './../../../validation/validator/validator';
+import { toast } from "react-toastify";
 
 const ContactForm = () => {
   const [data, setData, dataHandler, reset] = useDataPicker({
@@ -9,11 +12,102 @@ const ContactForm = () => {
     message:'',
     checked:false
     
+  });
+
+  // error state 
+
+  const {
+        errors,
+        setErrors, 
+        errorHandler,
+        cleanErrorHandler,
+        restErrorHandler
+  } = useErrors({
+    name:'',
+    email:'',
+    checked: '',
   })
+
+  // change handle 
+
+  const onChangeHandler =(e)=>{
+    // grab values
+    const {name,value, checked, type} = e.target;
+    // differentiating whether it will be value or checked
+    const fieldValue = type ==="checkbox" ? checked : value;
+    // grabbing data from UI
+    dataHandler(name, fieldValue);
+
+    //**  using validator to validate the data
+
+    // validation check for name and email
+
+    if( name==='name' || name==='email'){
+      const result = validator(
+        name==='name' ? value: null,
+        name==='email' ? value:null
+      );
+      const validation = result[name];
+      if (validation.success) {
+        cleanErrorHandler(name)
+      } else{
+        errorHandler(name, validation.error);
+      }
+    }
+    // validation check for checkbox
+
+    if (name==='checked') {
+      cleanErrorHandler('checked')
+    }
+
+  }
+  // submit handler 
+  const submitHandler = (e)=>{
+    // preventing rendering 
+    e.preventDefault();
+    const result = validator(
+      data.name, 
+      data.email, 
+      null);
+
+    // collecting all errors
+
+    const allErrors = {
+      name: result.name.success? '' : result.name.error,
+      email: result.email.success? '': result.email.error,
+      checked: data.checked ?
+      ""
+      : 
+      'please accept Our T&C!'
+    }
+    // updating all errors 
+    setErrors(allErrors)
+    // checking if all fields are valid 
+
+    const isValid = Object.values(allErrors).every(error=>
+      error===''
+    )
+    if (!isValid) return;
+
+    restErrorHandler({ 
+      name:'', email:'', checked: ''
+    });
+    
+    toast.success(`Hey ${data.name}! message sent successfully.`,{
+      position:'top-center'
+    });
+    reset();
+    return;
+
+
+  }
+
   return (
     <div className="w-full min-w-0 flex items-center justify-center">
 
-      <form className="w-full min-w-0 flex flex-col gap-3 2xs:gap-4 sm:gap-5" action="#">
+      <form
+      onSubmit={submitHandler}
+       className="w-full min-w-0 flex flex-col gap-3 2xs:gap-4 sm:gap-5" action="#">
 
         {/* Name */}
         <div className="w-full min-w-0">
@@ -30,9 +124,10 @@ const ContactForm = () => {
             type="text"
             name="name"
             className="glass-effect w-full min-w-0 p-2.5 2xs:p-3 sm:p-3.5 text-xs 2xs:text-sm sm:text-base"
+            onChange={onChangeHandler}
             placeholder="Type here"
           />
-
+          
           <div className="w-full flex py-1.5">
             <span className="text-pink-600 font-semibold text-sm uppercase pl-2">kkknnjnjnjk</span>
           </div>
