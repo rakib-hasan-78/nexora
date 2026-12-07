@@ -4,8 +4,10 @@ import useDataPicker from './../../../CustomHooks/useDataPicker/useDataPicker';
 import useErrors from "../../../CustomHooks/useErrors/useErrors";
 import validator from './../../../validation/validator/validator';
 import { toast } from "react-toastify";
+import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 
 const ContactForm = () => {
+  const {isLoading,setIsLoading} = useNewsListing()
   const [data, ,dataHandler, reset] = useDataPicker({
     name:'',
     email:'',
@@ -97,6 +99,9 @@ if (name === 'name' || name === 'email') {
       error===''
     )
     if (!isValid) return;
+
+    // loading start
+    setIsLoading(true);
     // usable data
     const dataUsable={
       name: data.name,
@@ -112,6 +117,7 @@ if (name === 'name' || name === 'email') {
       toast.success(`Hey ${data.name}! message sent successfully.`,{
         position:'top-center'
       });
+      setIsLoading(false);
       reset();
       console.log(dataUsable);
     },[1000])
@@ -236,7 +242,7 @@ if (name === 'name' || name === 'email') {
 
           <div className="flex items-center gap-2">
           <input
-          value={data.checked}
+          checked={data.checked}
           onChange={onChangeHandler}
             name="checked"
             type="checkbox"
@@ -265,7 +271,15 @@ if (name === 'name' || name === 'email') {
             type="submit"
             className="w-full primary-bg-gradient p-2.5 2xs:p-3 sm:p-3.5 border-0 rounded-lg 2xs:rounded-xl cursor-pointer font-bold uppercase text-xs 2xs:text-sm sm:text-base text-zinc-100 hover:text-zinc-200 transition-all duration-300"
           >
-            Submit
+          {
+            isLoading ?
+            <>
+              <span className="loading loading-spinner loading-sm"></span>
+              <span>submitting...</span>
+            </> :
+
+            'Submit'
+          }
           </button>
 
         </div>
