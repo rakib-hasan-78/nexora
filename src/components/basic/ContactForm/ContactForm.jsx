@@ -6,7 +6,7 @@ import validator from './../../../validation/validator/validator';
 import { toast } from "react-toastify";
 
 const ContactForm = () => {
-  const [data, setData, dataHandler, reset] = useDataPicker({
+  const [data, ,dataHandler, reset] = useDataPicker({
     name:'',
     email:'',
     message:'',
@@ -42,18 +42,27 @@ const ContactForm = () => {
 
     // validation check for name and email
 
-    if( name==='name' || name==='email'){
-      const result = validator(
-        name==='name' ? value: null,
-        name==='email' ? value:null
-      );
-      const validation = result[name];
-      if (validation.success) {
-        cleanErrorHandler(name)
-      } else{
-        errorHandler(name, validation.error);
-      }
-    }
+if (name === 'name' || name === 'email') {
+
+  if (!value.trim()) {
+    cleanErrorHandler(name);
+    return;
+  }
+
+  const result = validator(
+    name === 'name' ? value : data.name,
+    name === 'email' ? value : data.email,
+    null
+  );
+
+  const validation = result[name];
+
+  if (validation.success) {
+    cleanErrorHandler(name);
+  } else {
+    errorHandler(name, validation.error);
+  }
+}
     // validation check for checkbox
 
     if (name==='checked') {
@@ -88,15 +97,24 @@ const ContactForm = () => {
       error===''
     )
     if (!isValid) return;
-
+    // usable data
+    const dataUsable={
+      name: data.name,
+      email:data.email,
+      message:data.message,
+      checked:data.checked
+    }
+    
     restErrorHandler({ 
       name:'', email:'', checked: ''
     });
-    
-    toast.success(`Hey ${data.name}! message sent successfully.`,{
-      position:'top-center'
-    });
-    reset();
+    setTimeout(()=>{
+      toast.success(`Hey ${data.name}! message sent successfully.`,{
+        position:'top-center'
+      });
+      reset();
+      console.log(dataUsable);
+    },[1000])
     return;
 
 
@@ -124,13 +142,19 @@ const ContactForm = () => {
             type="text"
             name="name"
             className="glass-effect w-full min-w-0 p-2.5 2xs:p-3 sm:p-3.5 text-xs 2xs:text-sm sm:text-base"
+            value={data.name}
             onChange={onChangeHandler}
             placeholder="Type here"
           />
-          
-          <div className="w-full flex py-1.5">
-            <span className="text-pink-600 font-semibold text-sm uppercase pl-2">kkknnjnjnjk</span>
-          </div>
+          {
+            errors.name &&
+            <div className="w-full flex py-1.5">
+              <span className="text-pink-600 font-semibold text-sm uppercase pl-2">
+                {errors.name}
+              </span>
+            </div>
+
+          }
 
         </div>
 
@@ -166,6 +190,8 @@ const ContactForm = () => {
             <input
               id="contact-email"
               name="email"
+              value={data.email}
+              onChange={onChangeHandler}
               className="flex-1 w-full min-w-0 bg-transparent outline-none text-xs 2xs:text-sm sm:text-base z-10"
               type="email"
               placeholder="mail@site.com"
@@ -173,10 +199,14 @@ const ContactForm = () => {
             />
 
           </div>
-
+          {
+          errors.email && 
            <div className="w-full flex py-1.5">
-            <span className="text-pink-600 font-semibold text-sm pl-2">kkknnjnjnjk</span>
+            <span className="text-pink-600 font-semibold text-sm pl-2">
+            {errors.email}
+            </span>
           </div>
+          }
 
         </div>
 
@@ -192,6 +222,8 @@ const ContactForm = () => {
 
           <textarea
             id="contact-message"
+            value={data.message}
+            onChange={onChangeHandler}
             name="message"
             className="glass-effect w-full min-w-0 min-h-28 2xs:min-h-32 sm:min-h-36 p-2.5 2xs:p-3 sm:p-3.5 text-xs 2xs:text-sm sm:text-base"
             placeholder="Write your message here..."
@@ -204,6 +236,8 @@ const ContactForm = () => {
 
           <div className="flex items-center gap-2">
           <input
+          value={data.checked}
+          onChange={onChangeHandler}
             name="checked"
             type="checkbox"
             className="checkbox checkbox-secondary checkbox-xs 2xs:checkbox-sm shrink-0"
@@ -215,10 +249,12 @@ const ContactForm = () => {
 
           </div>
 
-
+          {
+            errors.checked &&
            <div className="w-full flex py-1.5">
-            <span className="text-pink-600 font-normal pl-5 text-xs">kkknnjnjnjk</span>
+            <span className="text-pink-600 font-normal pl-5 text-xs">{errors.checked}</span>
           </div>
+          }
 
         </div>
 

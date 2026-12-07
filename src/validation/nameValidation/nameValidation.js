@@ -22,7 +22,7 @@ const nameValidation =(name)=>{
     if(numberRegex.test(value))
         return{
             success: false,
-            error:'name must not contain any numbers!'
+            error:'name must not contain any numbers(0-9)!'
         }
 
     if(!nameRegex.test(value)) 
