@@ -1,8 +1,25 @@
 import React from "react";
-import { Link, } from "react-router";
-
+import { Link } from "react-router";
+import { MdErrorOutline } from "react-icons/md";
+import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
+import useErrors from "../../../CustomHooks/useErrors/useErrors";
+import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 
 const LoginAuthentication = () => {
+  const {isLoading, setIsLoading} = useNewsListing();
+  const [data, setData, dataHandler, reset] = useDataPicker({
+    email: "",
+    password: "",
+  });
+  const {
+    errors,
+    setErrors,
+    errorHandler,
+    cleanErrorHandler,
+    restErrorHandler,
+  } = useErrors({ email: "", password: "" });
+
+
 
   return (
     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
@@ -10,7 +27,7 @@ const LoginAuthentication = () => {
         <h2>login your account</h2>
       </div>
       <div className="card-body">
-        <form  className="fieldset">
+        <form className="fieldset">
           <label className="label">Email</label>
           <input
             name="email"
@@ -18,17 +35,26 @@ const LoginAuthentication = () => {
             className="input"
             placeholder="Email"
           />
+          <div className="w-full flex items-center space-x-1.5 pl-1 text-pink-500">
+            <MdErrorOutline />
+            <span className="text-[10px]">hello world</span>
+          </div>
           <label className="label">Password</label>
+          <div className="w-auto relative border">
           <input
             name="password"
             type="password"
             className="input"
             placeholder="Password"
           />
+          <span className="absolute right-4 top-1/2 -translate-y-1/2">eye</span>
+          </div>
+          <div className="w-full flex items-center space-x-1.5 pl-1 text-pink-500">
+            <MdErrorOutline />
+            <span className="text-[10px]">hello world</span>
+          </div>
           <div>
-            <span className="link link-hover">
-              Forgot password?
-            </span>
+            <span className="link link-hover">Forgot password?</span>
           </div>
           <button type="submit" className="btn btn-neutral mt-4">
             Login
@@ -88,7 +114,10 @@ const LoginAuthentication = () => {
         </button>
         <span className="font-semibold text-center text-xs">
           Dont’t Have An Account ?
-          <Link className="text-accent-secondary px-2" to={`/auth/registration`}>
+          <Link
+            className="text-accent-secondary px-2"
+            to={`/auth/registration`}
+          >
             Register
           </Link>
         </span>
