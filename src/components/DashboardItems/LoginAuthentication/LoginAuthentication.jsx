@@ -5,6 +5,7 @@ import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
 import useErrors from "../../../CustomHooks/useErrors/useErrors";
 import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import useToggle from "../../../CustomHooks/useToggle/useToggle";
+import { PiEyeThin, PiEyeSlashThin } from "react-icons/pi";
 
 const LoginAuthentication = () => {
   const [toggle, toggleHandler] = useToggle();
@@ -45,11 +46,17 @@ const LoginAuthentication = () => {
           <div className="w-auto relative">
           <input
             name="password"
-            type="password"
+            type={toggle ? 'text' :'password'}
             className="input"
             placeholder="Password"
           />
-          <span onClick={toggleHandler} className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer">{toggle ?'kata-eye':'eye' }</span>
+          <span 
+          onClick={toggleHandler} 
+          className="absolute right-5 top-1/2 -translate-y-1/2 cursor-pointer">{toggle ?
+          <PiEyeSlashThin className="text-sm" />
+          :
+          <PiEyeThin className="text-sm" />
+           }</span>
           </div>
           <div className="w-full flex items-center space-x-1.5 pl-1 text-pink-500">
             <MdErrorOutline />
