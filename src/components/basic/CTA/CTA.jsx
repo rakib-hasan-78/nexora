@@ -31,7 +31,7 @@ const CTA = () => {
                 return cleanErrorHandler(name);
             }
             // validation 
-            const result = validator(null, name==='email' ? value : data.email, null);
+            const result = validator(null, name==='email' ? value : data.email, null, null);
             
             const validation = result[name];
             // conditional validation check

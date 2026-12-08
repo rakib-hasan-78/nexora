@@ -2,8 +2,9 @@
 import nameValidation from './../nameValidation/nameValidation';
 import emailValidation from './../emailValidation/emailValidation';
 import passwordValidation from './../passwordValidation/passwordValidation';
+import fileValidation from './../fileValidation/fileValidation';
 
-const validator = (name = null, email = null, password = null) => {
+const validator = (name = null, email = null, password = null, file=null) => {
 
     return {
         ...(
@@ -19,6 +20,9 @@ const validator = (name = null, email = null, password = null) => {
 
         ...(password !== null && {
             password: passwordValidation(password)
+        }),
+        ...(file!== null && {
+            file: fileValidation(file)
         })
     };
 };

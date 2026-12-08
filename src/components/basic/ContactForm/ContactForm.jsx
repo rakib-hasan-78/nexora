@@ -54,6 +54,7 @@ if (name === 'name' || name === 'email') {
   const result = validator(
     name === 'name' ? value : data.name,
     name === 'email' ? value : data.email,
+    null,
     null
   );
 
