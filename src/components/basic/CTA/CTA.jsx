@@ -5,7 +5,10 @@ import useErrors from '../../../CustomHooks/useErrors/useErrors';
 import useDataPicker from '../../../CustomHooks/useDataPicker/useDataPicker';
 import validator from './../../../validation/validator/validator';
 import { toast } from 'react-toastify';
+import useNewsListing from '../../../CustomHooks/useNewsListing/useNewsListing';
 const CTA = () => {
+    // custom hook for loading
+    const {isLoading, setIsLoading} = useNewsListing()
     // validation for error handling hook
     const {
         errors,
@@ -46,6 +49,7 @@ const CTA = () => {
     const onSubmitHandler =(e)=>{
         // stop reloading
         e.preventDefault();
+        setIsLoading(true)
         // validation 
         const result = validator(null, data.email, null);
         // error object 
@@ -73,6 +77,7 @@ const CTA = () => {
             })
             console.log(submittingEmail);
             reset();
+            setIsLoading(false)
         },[500])
 
 
@@ -89,19 +94,27 @@ const CTA = () => {
                 <form
                 onSubmit={onSubmitHandler}
                  action="#">
-                    <div className='w-full border border-white bg-slate-200 rounded-full flex items-center justify-between lg:px-1'>
+                    <div className={`w-full border ${errors.email ? 'border-pink-600 border-2':'bg-white'} bg-slate-200 rounded-full flex items-center justify-between lg:px-1`}>
                     <input
                     name='email'
                     value={data.email}
                     onChange={onChangeHandler} 
-                    className='3xs:w-11/12 lg:w-10/12 p-3 border-none outline-none focus:outline-none focus:ring-0 text-primary/50 placeholder-primary/35 font-light' 
+                    className={`3xs:w-11/12 lg:w-10/12 p-3 border-none outline-none focus:outline-none focus:ring-0 text-primary/50 placeholder-primary/35 font-light`} 
                     type="email"
                     placeholder='your email here'
                      />
                     <button 
                     className='bg-linear-to-tl from-zinc-800 via-gray-700 to-slate-800 rounded-full border btn-circle p-3.5 text-slate-200 cursor-pointer'
                     type='submit'>
-                    <IoArrowForward />
+                    {
+                        isLoading ? 
+                        <>
+                        <span className="loading loading-spinner loading-sm"></span>
+                        </> 
+                        :
+                         <IoArrowForward />
+
+                    }
                     </button>
                     </div>
                 </form>
