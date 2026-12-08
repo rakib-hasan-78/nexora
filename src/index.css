@@ -85,7 +85,7 @@
 
   /* Glassmorphism */
   .glass-effect {
-    @apply border border-white/30 bg-fuchsia-400/5 backdrop-blur-md
+    @apply  bg-fuchsia-400/5 backdrop-blur-md
     rounded-xl shadow-2xl relative overflow-hidden
     before:absolute before:inset-0 before:pointer-events-none
     before:bg-linear-to-tl before:from-white/5

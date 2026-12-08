@@ -134,7 +134,7 @@ if (name === 'name' || name === 'email') {
        className="w-full min-w-0 flex flex-col gap-3 2xs:gap-4 sm:gap-5" action="#">
 
         {/* Name */}
-        <div className="w-full min-w-0">
+        <div className={`w-full min-w-0 `}>
 
           <label
             htmlFor="contact-name"
@@ -142,16 +142,17 @@ if (name === 'name' || name === 'email') {
           >
             your name
           </label>
-
+          <div className={``}>
           <input
             id="contact-name"
             type="text"
             name="name"
-            className="glass-effect w-full min-w-0 p-2.5 2xs:p-3 sm:p-3.5 text-xs 2xs:text-sm sm:text-base"
+            className={`glass-effect w-full min-w-0 p-2.5 2xs:p-3 sm:p-3.5 text-xs 2xs:text-sm sm:text-base ${errors.name ? 'border-2 border-pink-500':'border border-white/30'} `}
             value={data.name}
             onChange={onChangeHandler}
             placeholder="Type here"
           />
+          </div>
           {
             errors.name &&
             <div className="w-full flex py-1.5">
