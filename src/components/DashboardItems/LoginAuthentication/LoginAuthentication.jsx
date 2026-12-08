@@ -4,8 +4,10 @@ import { MdErrorOutline } from "react-icons/md";
 import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
 import useErrors from "../../../CustomHooks/useErrors/useErrors";
 import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
+import useToggle from "../../../CustomHooks/useToggle/useToggle";
 
 const LoginAuthentication = () => {
+  const [toggle, toggleHandler] = useToggle();
   const {isLoading, setIsLoading} = useNewsListing();
   const [data, setData, dataHandler, reset] = useDataPicker({
     email: "",
@@ -40,14 +42,14 @@ const LoginAuthentication = () => {
             <span className="text-[10px]">hello world</span>
           </div>
           <label className="label">Password</label>
-          <div className="w-auto relative border">
+          <div className="w-auto relative">
           <input
             name="password"
             type="password"
             className="input"
             placeholder="Password"
           />
-          <span className="absolute right-4 top-1/2 -translate-y-1/2">eye</span>
+          <span onClick={toggleHandler} className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer">{toggle ?'kata-eye':'eye' }</span>
           </div>
           <div className="w-full flex items-center space-x-1.5 pl-1 text-pink-500">
             <MdErrorOutline />
