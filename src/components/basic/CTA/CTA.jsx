@@ -49,7 +49,6 @@ const CTA = () => {
     const onSubmitHandler =(e)=>{
         // stop reloading
         e.preventDefault();
-        setIsLoading(true)
         // validation 
         const result = validator(null, data.email, null);
         // error object 
@@ -60,11 +59,12 @@ const CTA = () => {
             result.email.error
         }
         setErrors(newError);
-
+        
         const isValid = Object.values(newError).every(error=>
             error ===''
         );
         if(!isValid) return;
+        setIsLoading(true)
 
         const submittingEmail ={
             email: data.email
