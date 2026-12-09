@@ -76,8 +76,6 @@ const LoginAuthentication = () => {
 
     },500)
 
-    
-
   }
 
 
@@ -208,7 +206,7 @@ const LoginAuthentication = () => {
         <span className="font-semibold text-center text-xs">
           Dont’t Have An Account ?
           <Link
-            className="text-accent-secondary px-2"
+            className="text-accent-secondary px-2 text-blue-400 hover:text-blue-600 hover:underline transition-all ease-in-out delay-150 "
             to={`/auth/registration`}
           >
             Register

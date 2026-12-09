@@ -1,8 +1,66 @@
 import React from "react";
 import { Link } from "react-router";
-
+import { MdErrorOutline } from "react-icons/md";
+import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
+import useErrors from "../../../CustomHooks/useErrors/useErrors";
+import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
+import useToggle from "../../../CustomHooks/useToggle/useToggle";
+import { PiEyeThin, PiEyeSlashThin } from "react-icons/pi";
+import validator from "./../../../validation/validator/validator";
 
 const Registration = () => {
+  // loading hook
+  const [isLoading, setIsLoading] = useNewsListing();
+  // toggle hook
+  const [toggle, toggleHandler] = useToggle();
+  // hook for data grabbing
+  const [data, , dataHandler, reset] = useDataPicker({
+    name: "",
+    email: "",
+    password: "",
+    checked: false,
+  });
+  // hook for error handling
+  const {
+    errors,
+    setErrors,
+    errorHandler,
+    cleanErrorHandler,
+    restErrorHandler,
+  } = useErrors({
+    name: "",
+    email: "",
+    password: "",
+    checked: "",
+  });
+
+  const onChangeHandler = (e) => {
+    const { name, type, checked, value } = e.target;
+    const newValue = type === "checkbox" ? checked : value;
+    dataHandler(name, newValue);
+
+    if (name === "name" || name === "email" || name === "password") {
+      if (!value.trim()) {
+        cleanErrorHandler(name);
+        return;
+      }
+      const validations = validator(
+        name === "name" ? value : data.name,
+        name === "email" ? value : data.email,
+        name === "password" ? value : data.password,
+        null,
+      );
+      const results = validations[name];
+
+      if (results.success) {
+        return cleanErrorHandler(name);
+      } else {
+        return errorHandler(name, results.error);
+      }
+    }
+    // checkbox validation
+    if (name === "checkbox") return cleanErrorHandler(name);
+  };
 
   return (
     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
@@ -10,41 +68,76 @@ const Registration = () => {
         <h2>register your account</h2>
       </div>
       <div className="card-body">
-        <form onSubmit={''} className="fieldset">
+        <form onSubmit={""} className="fieldset">
           <label className="label">Your name</label>
           <input
+            value={data.name}
+            onChange={onChangeHandler}
             name="name"
             type="text"
-            className="input"
+            className={`input outline-0 ${errors.name ? 'border-pink-400':''}`}
             placeholder="your name"
           />
+          {/* error message */}
+          { errors.name &&
+            <div className="w-full pl-2.5 text-pink-500 text-xs flex items-center space-x-1 lowercase">
+              <MdErrorOutline />
+              <span>{errors.name}</span>
+            </div>
+          }
           <label className="label">Email</label>
           <input
+            value={data.email}
+            onChange={onChangeHandler}
             name="email"
             type="email"
-            className="input"
+            className={`input outline-0 ${errors.email ? 'border-pink-400':''}`}
             placeholder="Email"
           />
+          {/* error message */}
+          { errors.email &&
+            <div className="w-full pl-2.5 text-pink-500 text-xs flex items-center space-x-1 lowercase">
+              <MdErrorOutline />
+              <span>{errors.email}</span>
+            </div>
+          }
           <label className="label">Password</label>
           <input
+            value={data.password}
+            onChange={onChangeHandler}
             name="password"
             type="password"
-            className="input"
+            className={`input outline-0 ${errors.password? 'border-pink-400':''}`}
             placeholder="Password"
           />
+          {/* error message */}
+          { errors.password &&
+            <div className="w-full pl-2.5 text-pink-500 text-xs flex items-center space-x-1 lowercase">
+              <MdErrorOutline />
+              <span>{errors.password}</span>
+            </div>
+          }
           <div className="space-x-2">
             <label className="label"></label>
             <input
+              value={data.checked}
+              onChange={onChangeHandler}
               name="checkbox"
               type="checkbox"
-              className="checkbox"
+              className={`checkbox outline-0 ${errors.checked ? 'border-pink-400':''}`}
               placeholder="Password"
             />
             <span className="link link-hover">Accept Term & Conditions</span>
           </div>
+          {errors.checked && (
+            <div className="w-full pl-2.5 text-pink-500 text-xs flex items-center space-x-1 lowercase">
+              <MdErrorOutline />
+              <span>{errors.checked}</span>
+            </div>
+          )}
           <button type="submit" className="btn btn-neutral mt-4">
             register
-          </button> 
+          </button>
         </form>
       </div>
       <div className="flex flex-col px-4 space-y-2.5 pb-7">
@@ -110,4 +203,3 @@ const Registration = () => {
 };
 
 export default Registration;
-
