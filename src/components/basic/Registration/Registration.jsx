@@ -7,10 +7,11 @@ import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import useToggle from "../../../CustomHooks/useToggle/useToggle";
 import { PiEyeThin, PiEyeSlashThin } from "react-icons/pi";
 import validator from "./../../../validation/validator/validator";
+import { toast } from "react-toastify";
 
 const Registration = () => {
   // loading hook
-  const [isLoading, setIsLoading] = useNewsListing();
+  const {isLoading, setIsLoading} = useNewsListing();
   // toggle hook
   const [toggle, toggleHandler] = useToggle();
   // hook for data grabbing
@@ -33,6 +34,8 @@ const Registration = () => {
     password: "",
     checked: "",
   });
+
+  // onchange handler 
 
   const onChangeHandler = (e) => {
     const { name, type, checked, value } = e.target;
@@ -59,16 +62,57 @@ const Registration = () => {
       }
     }
     // checkbox validation
-    if (name === "checkbox") return cleanErrorHandler(name);
+    if (name === "checked" && checked) {
+      return cleanErrorHandler(name);
+    }
   };
+// submit handler
+const onSubmitHandler =(e)=>{
+  // preventing reloading
+  e.preventDefault();
+  const result = validator(data.name, data.email, data.password, null);
+  const newError = {
+    name: result.name.success ? '' : result.name.error,
+    email: result.email.success ? '' : result.email.error,
+    password: result.password.success ? '' : result.password.error,
+    checked: data.checked ?
+     '' 
+     : 
+     'accept T&C!'
+  }
+  setErrors(newError);
 
+  const isValid = Object.values(newError).every(error=>
+    error ===''
+  );
+  if(!isValid) return;
+
+  // if validated successfully! 
+
+  setIsLoading(true);
+  const dataForm = {
+    name: data.name,
+    email:data.email,
+    password:data.password,
+    checked: data.checked
+  }
+  setTimeout(()=>{
+    console.log(dataForm);
+    reset();
+    restErrorHandler({name:'', email:'', password:'', checked:''});
+    setIsLoading(false);
+    toast.success(`${data.name.split(' ')[0]}, you registered successfully!`)
+  },700);
+  return;
+  
+}
   return (
     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
       <div className="pt-7 flex items-center justify-center">
         <h2>register your account</h2>
       </div>
       <div className="card-body">
-        <form onSubmit={""} className="fieldset">
+        <form onSubmit={onSubmitHandler} className="fieldset">
           <label className="label">Your name</label>
           <input
             value={data.name}
@@ -102,14 +146,27 @@ const Registration = () => {
             </div>
           }
           <label className="label">Password</label>
+          <div className="w-auto relative">
           <input
             value={data.password}
             onChange={onChangeHandler}
             name="password"
-            type="password"
+            type={toggle ? 'text' :'password'}
             className={`input outline-0 ${errors.password? 'border-pink-400':''}`}
             placeholder="Password"
           />
+          
+          <span
+          onClick={toggleHandler}
+           className="absolute top-1/2 -translate-y-1/2 right-5 cursor-pointer ease-in delay-75 transition-all text-sm">
+          {
+            toggle ? 
+            <PiEyeSlashThin />
+            :
+            <PiEyeThin /> 
+          }
+          </span>
+          </div>
           {/* error message */}
           { errors.password &&
             <div className="w-full pl-2.5 text-pink-500 text-xs flex items-center space-x-1 lowercase">
@@ -122,7 +179,7 @@ const Registration = () => {
             <input
               value={data.checked}
               onChange={onChangeHandler}
-              name="checkbox"
+              name="checked"
               type="checkbox"
               className={`checkbox outline-0 ${errors.checked ? 'border-pink-400':''}`}
               placeholder="Password"
@@ -135,8 +192,17 @@ const Registration = () => {
               <span>{errors.checked}</span>
             </div>
           )}
-          <button type="submit" className="btn btn-neutral mt-4">
-            register
+          <button
+           type="submit" 
+           className="btn btn-neutral mt-4">
+           {
+            isLoading ? 
+            <>
+              <span className="loading loading-spinner loading-sm"></span>
+              <span>submitting...</span>
+            </> :
+            'Register'
+           }
           </button>
         </form>
       </div>
@@ -193,7 +259,7 @@ const Registration = () => {
         </button>
         <span className="font-semibold text-center text-xs">
           already Have An Account ?
-          <Link className="text-accent-secondary px-2" to={`/auth/login`}>
+          <Link className="text-accent-secondary px-2 text-blue-400 italic delay-75 ease-in hover:text-blue-600 hover:underline underline-offset-2" to={`/auth/login`}>
             login
           </Link>
         </span>
