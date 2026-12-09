@@ -6,11 +6,12 @@ import useErrors from "../../../CustomHooks/useErrors/useErrors";
 import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import useToggle from "../../../CustomHooks/useToggle/useToggle";
 import { PiEyeThin, PiEyeSlashThin } from "react-icons/pi";
+import validator from './../../../validation/validator/validator';
 
 const LoginAuthentication = () => {
   const [toggle, toggleHandler] = useToggle();
   const {isLoading, setIsLoading} = useNewsListing();
-  const [data, setData, dataHandler, reset] = useDataPicker({
+  const [data, , dataHandler, reset] = useDataPicker({
     email: "",
     password: "",
   });
@@ -22,6 +23,63 @@ const LoginAuthentication = () => {
     restErrorHandler,
   } = useErrors({ email: "", password: "" });
 
+  //handler for field changing according to validation 
+
+  const onChangeHandler = (e)=>{
+    const {name, value} = e.target;
+    // taking data from UI 
+    dataHandler(name, value);
+    // checking value according to validation 
+    if (name==='email' || name==='password') {
+      if (!value.trim()) {
+        cleanErrorHandler(name);
+        return
+      }
+      const validations = validator(null, name==='email'? value: data.email, name==='password'? value: data.password, null);
+
+      const results = validations[name];
+      // checking 1 by 1 of items and all the condition implemented
+      if (results.success) {
+        cleanErrorHandler(name);
+      } else {
+        errorHandler(name, results.error);
+      }
+    }
+  }
+
+  // submitting handler 
+
+  const onSubmitHandler = (e)=>{
+    // prevent reload
+    e.preventDefault();
+    // checking validation 
+    const result = validator(null, data.email, data.password,null);
+    // new error object 
+    const newError ={
+      email: result.email.success ? '' : result.email.error,
+      password: result.password.success ? '' : result.password.error
+    }
+    setErrors(newError);
+    const isValid = Object.values(newError).every(error=>
+      error === ''
+    );
+    if (!isValid) return;
+    // logics for execution the next level
+    // loading starts in button
+    setIsLoading(true);
+    setTimeout(()=>{
+      // reset validation 
+      restErrorHandler({email:'', password:''})
+      // reset the field
+      reset({email:'', password:''});
+      setIsLoading(false);
+
+    },500)
+
+    
+
+  }
+
 
 
   return (
@@ -30,24 +88,38 @@ const LoginAuthentication = () => {
         <h2>login your account</h2>
       </div>
       <div className="card-body">
-        <form className="fieldset">
+        <form
+        onSubmit={onSubmitHandler}
+         className="fieldset"
+         >
           <label className="label">Email</label>
           <input
+          value={data.email}
+          onChange={onChangeHandler}
             name="email"
             type="email"
-            className="input"
+            className={`input outline-0
+            ${errors.email ? 'border-pink-500':''}
+            `}
             placeholder="Email"
           />
+          {
+            errors.email &&
           <div className="w-full flex items-center space-x-1.5 pl-1 text-pink-500">
             <MdErrorOutline />
-            <span className="text-[10px]">hello world</span>
+            <span className="text-[10px]">{errors.email}</span>
           </div>
+          }
           <label className="label">Password</label>
           <div className="w-auto relative">
           <input
+          value={data.password}
+          onChange={onChangeHandler}
             name="password"
             type={toggle ? 'text' :'password'}
-            className="input"
+            className={`input outline-0
+            ${errors.password ? 'border-pink-500' : ''}
+            `}
             placeholder="Password"
           />
           <span 
@@ -58,15 +130,27 @@ const LoginAuthentication = () => {
           <PiEyeThin className="text-sm" />
            }</span>
           </div>
+          {
+          errors.password &&
           <div className="w-full flex items-center space-x-1.5 pl-1 text-pink-500">
             <MdErrorOutline />
-            <span className="text-[10px]">hello world</span>
+            <span className="text-[10px]">{errors.password}</span>
           </div>
+
+          }
           <div>
             <span className="link link-hover">Forgot password?</span>
           </div>
-          <button type="submit" className="btn btn-neutral mt-4">
-            Login
+          <button  type="submit" className="btn btn-neutral mt-4">
+          {
+            isLoading ?
+            <>
+              <span className="loading loading-spinner loading-sm"></span>
+              <span>submitting...</span>
+            </> :
+            'Login'
+            
+          }
           </button>
         </form>
       </div>
