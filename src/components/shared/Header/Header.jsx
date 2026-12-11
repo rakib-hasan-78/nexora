@@ -7,8 +7,11 @@ import ScrollElement from './../../basic/ScrollElement/ScrollElement';
 import PrimaryNav from './../../basic/PrimaryNav/PrimaryNav';
 import AuthenticationNav from './../../basic/AuthenticationNav/AuthenticationNav';
 import useConfigLayout from "../../../CustomHooks/useConfigLayout/useConfigLayout";
+import { useAuth } from "../../../contexts/AuthContext/AuthContext";
+import UserInfo from "../../basic/UserInfo/UserInfo";
 
 const Header = () => {
+  const {currentUser} = useAuth();
   const {isGetConfig} = useConfigLayout();
   const marqueeNews = isGetConfig('marqueeNews')
   const headerLogoSection = isGetConfig('headerLogoSection')
@@ -59,7 +62,13 @@ const Header = () => {
         <PrimaryNav />
       </nav>
       <nav className="3xs:w-5/12  lg:w-3/12 h-20 flex items-center justify-end">
-        <AuthenticationNav />
+        {
+          currentUser ?
+          <UserInfo /> 
+          :
+          <AuthenticationNav />
+
+        }
       </nav>
       </div>
 

@@ -7,6 +7,8 @@ import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import useToggle from "../../../CustomHooks/useToggle/useToggle";
 import { PiEyeThin, PiEyeSlashThin } from "react-icons/pi";
 import validator from './../../../validation/validator/validator';
+import { useAuth } from "../../../contexts/AuthContext/AuthContext";
+import { toast } from "react-toastify";
 
 const LoginAuthentication = () => {
   const [toggle, toggleHandler] = useToggle();
@@ -22,6 +24,8 @@ const LoginAuthentication = () => {
     cleanErrorHandler,
     restErrorHandler,
   } = useErrors({ email: "", password: "" });
+
+  const { signinPasswordHandler} = useAuth()
 
   //handler for field changing according to validation 
 
@@ -40,7 +44,9 @@ const LoginAuthentication = () => {
       const results = validations[name];
       // checking 1 by 1 of items and all the condition implemented
       if (results.success) {
+        
         cleanErrorHandler(name);
+
       } else {
         errorHandler(name, results.error);
       }
@@ -67,14 +73,28 @@ const LoginAuthentication = () => {
     // logics for execution the next level
     // loading starts in button
     setIsLoading(true);
-    setTimeout(()=>{
-      // reset validation 
-      restErrorHandler({email:'', password:''})
-      // reset the field
-      reset({email:'', password:''});
-      setIsLoading(false);
-
-    },500)
+     signinPasswordHandler(data.email, data.password)
+     .then((result) => {
+      if (result.success) {
+        // user from server 
+        const user = result.user;
+        const customUser = user.displayName.split(' ')[0];
+        toast.success(`Welcome back ${customUser}!`,{
+          position:'top-right'
+        })
+        // reset the field
+        reset();
+        // reset validation 
+        restErrorHandler()
+        console.log(user);
+        return;
+      } else {
+        return toast.error(result.error)
+      }
+     })
+      .finally(()=>{
+        setIsLoading(false);
+      })
 
   }
 

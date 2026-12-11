@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, updateProfile } from "firebase/auth"
+import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, updateProfile, onAuthStateChanged } from "firebase/auth"
 import { auth } from "./firebase.init"
 
 // password based authentication signup
@@ -21,6 +21,21 @@ const registrationHandler = async (name, email,password) => {
     }
 
 };
+// * checking if the user is signed in 
+
+const authStateHandler = async (cb)=>{
+    try{
+        const stateCheckHandler = await onAuthStateChanged(auth,cb)
+        return stateCheckHandler;
+    } catch (error) {
+        return {
+            success:false,
+            code: error.code,
+            message:error.message
+        }
+    }
+}
+
 // ** signing handler using password authentication
 
 const signinPasswordHandler = async (email, password)=>{
@@ -47,4 +62,9 @@ const forgotPasswordHandler = async(email)=>{
     return await sendPasswordResetEmail(auth, email)
 }
 
-export {registrationHandler, signinPasswordHandler, forgotPasswordHandler}
+export {
+    registrationHandler,
+     signinPasswordHandler, 
+     forgotPasswordHandler,
+     authStateHandler
+    }

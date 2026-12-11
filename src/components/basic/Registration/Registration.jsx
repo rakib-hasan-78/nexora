@@ -8,9 +8,11 @@ import useToggle from "../../../CustomHooks/useToggle/useToggle";
 import { PiEyeThin, PiEyeSlashThin } from "react-icons/pi";
 import validator from "./../../../validation/validator/validator";
 import { toast } from "react-toastify";
-import { registrationHandler } from "../../../firebase/firebaseFunctions";
+import { useAuth } from "../../../contexts/AuthContext/AuthContext";
+
 
 const Registration = () => {
+  const { registrationHandler} =useAuth()
   // loading hook
   const {isLoading, setIsLoading} = useNewsListing();
   // toggle hook
