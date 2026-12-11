@@ -8,6 +8,7 @@ import useToggle from "../../../CustomHooks/useToggle/useToggle";
 import { PiEyeThin, PiEyeSlashThin } from "react-icons/pi";
 import validator from "./../../../validation/validator/validator";
 import { toast } from "react-toastify";
+import { registrationHandler } from "../../../firebase/firebaseFunctions";
 
 const Registration = () => {
   // loading hook
@@ -90,22 +91,35 @@ const onSubmitHandler =(e)=>{
   // if validated successfully! 
 
   setIsLoading(true);
-  const dataForm = {
-    name: data.name,
-    email:data.email,
-    password:data.password,
-    checked: data.checked
-  }
-  setTimeout(()=>{
-    console.log(dataForm);
-    reset();
-    restErrorHandler({name:'', email:'', password:'', checked:''});
-    setIsLoading(false);
-    toast.success(`${data.name.split(' ')[0]}, you registered successfully!`)
-  },700);
+  registrationHandler(data.name, data.email, data.password)
+  .then((result)=>{
+    if(result.success) {
+      reset();
+      restErrorHandler({name:'', email:'', password:'', checked:''});
+      const user = result.user;
+      const userName = user.displayName.split(' ')[0] || 'User';
+
+      // returning a toast for successful registration
+
+      toast.success(`Hey ${userName}! Registration is Successful!`,{
+        position:'top-right',
+      });
+
+    } else {
+      toast.error(result.error, {
+        position:'top-right'
+      });
+    }
+  })
+    .finally(()=>{
+      setIsLoading(false);
+    });
+
   return;
   
 }
+
+
   return (
     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
       <div className="pt-7 flex items-center justify-center">
