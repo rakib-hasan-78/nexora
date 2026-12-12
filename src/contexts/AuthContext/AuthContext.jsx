@@ -1,6 +1,6 @@
 import React, { createContext, useEffect, useState } from 'react';
 import { useContext } from 'react';
-import { forgotPasswordHandler, registrationHandler, signinPasswordHandler, authStateHandler } from '../../firebase/firebaseFunctions';
+import { forgotPasswordHandler, registrationHandler, signinPasswordHandler, authStateHandler, logOutHandler } from '../../firebase/firebaseFunctions';
 import { toast } from 'react-toastify';
 
 
@@ -11,25 +11,24 @@ const AuthContext = ({children}) => {
     const [currentUser, setCurrentUser] = useState(null);
 
 
-    useEffect(()=>{
-        const unsubscribe = authStateHandler((user)=>{
-            if (user) {
-                setCurrentUser(user);
-                toast.success(`welcome back, ${user.displayName.split(' ')[0]}`,{
-                    position:'top-right'
-                })
-                return
-            }
-            return ()=> unsubscribe?.()
-        })
-    },[])
+useEffect(() => {
+  const unsubscribe = authStateHandler((user) => {
+    setCurrentUser(user);
+  });
+
+  return () => {
+    if (typeof unsubscribe === 'function') {
+      unsubscribe();
+    }
+  };
+}, []);
     
     const value ={
         currentUser,
         registrationHandler,
         signinPasswordHandler,
         forgotPasswordHandler,
-        
+        logOutHandler,
     }
     return (
         <AuthManagement.Provider value={value}>

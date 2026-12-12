@@ -1,14 +1,27 @@
-
 import React from "react";
 import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 const UserInfo = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
+  const { currentUser, logOutHandler } = useAuth();
 
-  const userName =
-    currentUser?.displayName?.split(' ')[0] || 'User';
+  const userName = currentUser?.displayName?.split(" ")[0] || "User";
+
+  const userLogOutHandler = () => {
+    logOutHandler().then(() => {
+      toast.info(`${userName} logout successful!`, {
+        position: "top-right",
+      });
+      navigate('/')
+    })
+    .catch((error) => {
+        toast.error(error.message, {
+            position:'top-right'
+        })
+    })
+  };
 
   return (
     <div className="w-auto flex items-center space-x-2.5">
@@ -35,7 +48,7 @@ const UserInfo = () => {
         >
           <li>
             <a
-              onClick={() =>navigate('/auth/dashboard')}
+              onClick={() => navigate("/auth/dashboard")}
               className="justify-between"
             >
               Dashboard
@@ -43,11 +56,11 @@ const UserInfo = () => {
           </li>
 
           <li>
-            <a>Settings</a>
+            <a onClick={() => navigate("/auth/settings")}>Settings</a>
           </li>
 
           <li>
-            <a>Logout</a>
+            <a onClick={userLogOutHandler}>Logout</a>
           </li>
         </ul>
       </div>
