@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "firebase/auth"
+import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut, deleteUser } from "firebase/auth"
 import { auth } from "./firebase.init"
 
 // password based authentication signup
@@ -65,11 +65,28 @@ const forgotPasswordHandler = async(email)=>{
 const logOutHandler =()=>{
     return signOut(auth)
 }
+// ** delete user 
+
+const deleteUserHandler =()=>{
+
+const user = auth.currentUser;
+
+return deleteUser(user).then(() => {
+  // User deleted.
+  return {success:true}
+}).catch((error) => {
+  // An error ocurred
+  // ...
+  return{ success:false, error: error.message, code: error.code} 
+});
+
+}
 
 export {
     registrationHandler,
      signinPasswordHandler, 
      forgotPasswordHandler,
      authStateHandler,
-     logOutHandler
+     logOutHandler,
+     deleteUserHandler
     }
