@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState } from "react";
 
 import {
   FaCamera,
@@ -10,8 +10,85 @@ import {
   FaSave,
   FaExclamationTriangle,
 } from "react-icons/fa";
+import { toast } from "react-toastify";
+import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 
 const Settings = () => {
+  const { currentUser, updateUserPhotoHandler, imageUploadHandler } = useAuth();
+   const [image, setImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState(
+    currentUser?.photoURL || ""
+  );
+  const [imageError, setImageError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Image selection and validation
+  const imageChangeHandler = (e) => {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setImage(null);
+      setImageError("Please select a valid image!");
+      toast.error("Please select a valid image!");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setImage(null);
+      setImageError("Image must be smaller than 2 MB!");
+      toast.error("Image must be smaller than 2 MB!");
+      e.target.value = "";
+      return;
+    }
+
+    setImage(file);
+    setImageError("");
+
+    // Local preview only; this does not upload anything.
+    setImagePreview(URL.createObjectURL(file));
+  };
+
+  // Upload and update profile picture
+const profilePictureHandler = () => {
+  if (!currentUser) {
+    toast.error("Please log in first!");
+    return;
+  }
+
+  if (!image) {
+    toast.error("Please choose a picture first!");
+    return;
+  }
+
+  setIsLoading(true);
+
+  imageUploadHandler(image, currentUser.uid)
+    .then((result) => {
+      if (!result.success) {
+        toast.error(result.error);
+        return;
+      }
+
+      return updateUserPhotoHandler(result.url);
+    })
+    .then((result) => {
+      if (!result) return;
+
+      if (result.success) {
+        toast.success("Profile picture updated!");
+        setImage(null);
+        setImagePreview(currentUser.photoURL);
+      } else {
+        toast.error(result.error);
+      }
+    })
+    .catch((error) => toast.error(error.message))
+    .finally(() => setIsLoading(false));
+};
+
   return (
     <div className="w-full min-h-screen">
       <div
@@ -59,80 +136,102 @@ const Settings = () => {
             </p>
           </div>
 
-          {/* Profile Picture */}
-          <div
-            className="
-              flex flex-col 2xs:flex-row
-              items-center gap-5
-            "
-          >
-            <div
-              className="
-                w-24 h-24 rounded-full
-                bg-slate-200
-                border-4 border-blue-500
-                flex items-center justify-center
-                overflow-hidden shrink-0
-              "
-            >
-              <FaUser className="text-4xl text-slate-400" />
-            </div>
+         {/* Profile Picture */}
+<div
+  className="
+    flex flex-col 2xs:flex-row
+    items-center gap-5
+  "
+>
+  {/* Image Preview */}
+  <div
+    className="
+      w-24 h-24 rounded-full
+      bg-slate-200
+      border-4 border-blue-500
+      flex items-center justify-center
+      overflow-hidden shrink-0
+    "
+  >
+    {imagePreview ? (
+      <img
+        src={imagePreview}
+        alt="Profile preview"
+        className="w-full h-full object-cover"
+      />
+    ) : (
+      <FaUser className="text-4xl text-slate-400" />
+    )}
+  </div>
 
-            <div
-              className="
-                flex flex-col gap-3
-                items-center 2xs:items-start
-              "
-            >
-              <div>
-                <h3 className="font-semibold text-slate-700">
-                  Profile Picture
-                </h3>
+  <div
+    className="
+      flex flex-col gap-3
+      items-center 2xs:items-start
+    "
+  >
+    <div>
+      <h3 className="font-semibold text-slate-700">
+        Profile Picture
+      </h3>
 
-                <p className="text-sm text-slate-500">
-                  Choose a new picture for your profile.
-                </p>
-              </div>
+      <p className="text-sm text-slate-500">
+        Choose a new picture for your profile.
+      </p>
+    </div>
 
-              <label
-                className="
-                  cursor-pointer
-                  flex items-center gap-2
-                  px-4 py-2
-                  rounded-lg
-                  bg-blue-600 text-white
-                  hover:bg-blue-700
-                  transition-colors
-                  text-sm font-medium
-                "
-              >
-                <FaCamera />
-                Choose Picture
+    {/* Image Selection */}
+    <label
+      className="
+        cursor-pointer
+        flex items-center gap-2
+        px-4 py-2
+        rounded-lg
+        bg-blue-600 text-white
+        hover:bg-blue-700
+        transition-colors
+        text-sm font-medium
+      "
+    >
+      <FaCamera />
+      Choose Picture
 
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                />
-              </label>
+      <input
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={imageChangeHandler}
+      />
+    </label>
 
-              <button
-                type="button"
-                className="
-                  flex items-center gap-2
-                  px-5 py-2.5
-                  rounded-lg
-                  bg-slate-800 text-white
-                  hover:bg-slate-900
-                  transition-colors
-                  font-medium text-sm
-                "
-              >
-                <FaSave />
-                Update Picture
-              </button>
-            </div>
-          </div>
+    {imageError && (
+      <p className="text-sm text-red-500">
+        {imageError}
+      </p>
+    )}
+
+    {/* Upload Button */}
+    <button
+      type="button"
+      onClick={profilePictureHandler}
+      disabled={!image || isLoading}
+      className="
+        flex items-center gap-2
+        px-5 py-2.5
+        rounded-lg
+        bg-slate-800 text-white
+        hover:bg-slate-900
+        disabled:opacity-50
+        disabled:cursor-not-allowed
+        transition-colors
+        font-medium text-sm
+      "
+    >
+      <FaSave />
+      {isLoading ? "Uploading..." : "Update Picture"}
+    </button>
+  </div>
+</div>
 
           <div className="border-t border-slate-200/70" />
 

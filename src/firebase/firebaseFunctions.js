@@ -1,5 +1,11 @@
 import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut, deleteUser } from "firebase/auth"
-import { auth } from "./firebase.init"
+import { auth, storage  } from "./firebase.init"
+import {
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "firebase/storage";
+
 
 // password based authentication signup
 const registrationHandler = async (name, email,password) => {
@@ -82,11 +88,56 @@ return deleteUser(user).then(() => {
 
 }
 
+
+// image upload handler 
+
+const imageUploadHandler = (file, userId) => {
+  const imageRef = ref(
+    storage,
+    `profileImages/${userId}/${file.name}`
+  );
+
+  return uploadBytes(imageRef, file)
+    .then((result) => getDownloadURL(result.ref))
+    .then((url) => ({
+      success: true,
+      url
+    }))
+    .catch((error) => ({
+      success: false,
+      error: error.message
+    }));
+};
+
+// image update Handler
+
+ const updateUserPhotoHandler = (photoURL) => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    return Promise.resolve({
+      success: false,
+      error: "No authenticated user found!"
+    });
+  }
+
+  return updateProfile(user, { photoURL })
+    .then(() => ({
+      success: true
+    }))
+    .catch((error) => ({
+      success: false,
+      error: error.message
+    }));
+};
+
 export {
     registrationHandler,
      signinPasswordHandler, 
      forgotPasswordHandler,
      authStateHandler,
      logOutHandler,
-     deleteUserHandler
+     deleteUserHandler,
+     imageUploadHandler,
+     updateUserPhotoHandler
     }
