@@ -93,41 +93,44 @@ return deleteUser(user).then(() => {
 
 // Cloudinary image upload
 const imageUploadHandler = (file) => {
-
+    // ** data base name
     const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+    //**  data preset name
     const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+
+    // * image from from 
 
     const formData = new FormData();
 
-    formData.append("file", file);
-    formData.append("upload_preset", uploadPreset);
+    formData.append('file', file);
+    formData.append('upload_preset', uploadPreset);
 
-    return fetch(
-        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
-        {
-            method: "POST",
-            body: formData
+    return fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,{
+        method:'POST',
+        body: formData
+    }
+)
+.then(response=>
+    response.json().then(result=>{
+        if (!response.ok || !result.secure_url) {
+            throw new Error(
+                result.error?.message 
+                ||
+                'Image upload failed!' 
+            )
         }
-    )
-        .then(response =>
-            response.json().then(result => {
+        return {
+            success: true,
+            url: result.secure_url
+        }
+    })
+).catch(error=>(
+    {
+        success:false,
+        error: error.message
+    }
+))
 
-                if (!response.ok || !result.secure_url) {
-                    throw new Error(
-                        result.error?.message || "Image upload failed!"
-                    );
-                }
-
-                return {
-                    success: true,
-                    url: result.secure_url
-                };
-            })
-        )
-        .catch(error => ({
-            success: false,
-            error: error.message
-        }));
 };
 
 // image update Handler
@@ -135,21 +138,27 @@ const imageUploadHandler = (file) => {
  const updateUserPhotoHandler = (photoURL) => {
   const user = auth.currentUser;
 
+  //   checking if the account is authentic
   if (!user) {
     return Promise.resolve({
-      success: false,
-      error: "No authenticated user found!"
-    });
-  }
-
-  return updateProfile(user, { photoURL })
-    .then(() => ({
-      success: true
-    }))
-    .catch((error) => ({
-      success: false,
-      error: error.message
-    }));
+        success:false,
+        message:'please confirm your login!'
+    })
+  } 
+  return updateProfile(user, {photoURL})
+            .then(()=>(
+                {
+                    success:true,
+                    url: photoURL
+                }
+            ))
+            .catch(error=>(
+                {
+                    success:false,
+                    error:error.message,
+                    code:error.code
+                }
+            ))
 };
 
 export {

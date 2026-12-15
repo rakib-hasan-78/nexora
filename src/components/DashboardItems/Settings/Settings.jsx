@@ -15,79 +15,10 @@ import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 
 const Settings = () => {
   const { currentUser, updateUserPhotoHandler, imageUploadHandler } = useAuth();
-   const [image, setImage] = useState(null);
-  const [imagePreview, setImagePreview] = useState(
-    currentUser?.photoURL || ""
-  );
-  const [imageError, setImageError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
 
-  // Image selection and validation
-  const imageChangeHandler = (e) => {
-    const file = e.target.files[0];
 
-    if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setImage(null);
-      setImageError("Please select a valid image!");
-      toast.error("Please select a valid image!");
-      e.target.value = "";
-      return;
-    }
 
-    if (file.size > 2 * 1024 * 1024) {
-      setImage(null);
-      setImageError("Image must be smaller than 2 MB!");
-      toast.error("Image must be smaller than 2 MB!");
-      e.target.value = "";
-      return;
-    }
-
-    setImage(file);
-    setImageError("");
-
-    // Local preview only; this does not upload anything.
-    setImagePreview(URL.createObjectURL(file));
-  };
-
-  // Upload and update profile picture
-const profilePictureHandler = () => {
-  if (!currentUser) {
-    toast.error("Please log in first!");
-    return;
-  }
-
-  if (!image) {
-    toast.error("Please choose a picture first!");
-    return;
-  }
-
-  setIsLoading(true);
-
-  imageUploadHandler(image, currentUser.uid)
-    .then((result) => {
-      if (!result.success) {
-        toast.error(result.error);
-        return;
-      }
-
-      return updateUserPhotoHandler(result.url);
-    })
-    .then((result) => {
-      if (!result) return;
-
-      if (result.success) {
-        toast.success("Profile picture updated!");
-        setImage(null);
-        setImagePreview(currentUser.photoURL);
-      } else {
-        toast.error(result.error);
-      }
-    })
-    .catch((error) => toast.error(error.message))
-    .finally(() => setIsLoading(false));
-};
 
   return (
     <div className="w-full min-h-screen">
@@ -153,15 +84,15 @@ const profilePictureHandler = () => {
       overflow-hidden shrink-0
     "
   >
-    {imagePreview ? (
+    {/* {  (
       <img
-        src={imagePreview}
+        src={''}
         alt="Profile preview"
         className="w-full h-full object-cover"
       />
-    ) : (
+    ) : ( */}
       <FaUser className="text-4xl text-slate-400" />
-    )}
+    {/* )} */}
   </div>
 
   <div
@@ -200,21 +131,21 @@ const profilePictureHandler = () => {
         type="file"
         accept="image/*"
         className="hidden"
-        onChange={imageChangeHandler}
+        onChange={''}
       />
     </label>
 
-    {imageError && (
+    {/* {imageError && (
       <p className="text-sm text-red-500">
         {imageError}
       </p>
-    )}
+    )} */}
 
     {/* Upload Button */}
     <button
       type="button"
-      onClick={profilePictureHandler}
-      disabled={!image || isLoading}
+      onClick={''}
+      disabled={''}
       className="
         flex items-center gap-2
         px-5 py-2.5
@@ -228,7 +159,7 @@ const profilePictureHandler = () => {
       "
     >
       <FaSave />
-      {isLoading ? "Uploading..." : "Update Picture"}
+      {/* {isLoading ? "Uploading..." : "Update Picture"} */}
     </button>
   </div>
 </div>
