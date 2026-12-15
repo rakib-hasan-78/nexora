@@ -91,22 +91,43 @@ return deleteUser(user).then(() => {
 
 // image upload handler 
 
-const imageUploadHandler = (file, userId) => {
-  const imageRef = ref(
-    storage,
-    `profileImages/${userId}/${file.name}`
-  );
+// Cloudinary image upload
+const imageUploadHandler = (file) => {
 
-  return uploadBytes(imageRef, file)
-    .then((result) => getDownloadURL(result.ref))
-    .then((url) => ({
-      success: true,
-      url
-    }))
-    .catch((error) => ({
-      success: false,
-      error: error.message
-    }));
+    const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+    const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+    formData.append("upload_preset", uploadPreset);
+
+    return fetch(
+        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+        {
+            method: "POST",
+            body: formData
+        }
+    )
+        .then(response =>
+            response.json().then(result => {
+
+                if (!response.ok || !result.secure_url) {
+                    throw new Error(
+                        result.error?.message || "Image upload failed!"
+                    );
+                }
+
+                return {
+                    success: true,
+                    url: result.secure_url
+                };
+            })
+        )
+        .catch(error => ({
+            success: false,
+            error: error.message
+        }));
 };
 
 // image update Handler
