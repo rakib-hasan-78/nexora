@@ -1,40 +1,37 @@
-import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut, deleteUser } from "firebase/auth"
-import { auth, storage  } from "./firebase.init"
 import {
-  ref,
-  uploadBytes,
-  getDownloadURL
-} from "firebase/storage";
-
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  updateProfile,
+  onAuthStateChanged,
+  signOut,
+  deleteUser,
+} from "firebase/auth";
+import { auth, storage } from "./firebase.init";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
 // password based authentication signup
-const registrationHandler = async (name, email,password) => {
-  
-    try {
-        const result = await createUserWithEmailAndPassword(
-            auth,
-             email, 
-             password
-            );
-        const user = result.user;
-        await updateProfile(user, {
-            displayName: name,
-        })
-        console.log(user);
-        return {success: true, user}    
-    } catch (error) {
-        return {success:false, error: error.message, code:error.code}
-    }
-
+const registrationHandler = async (name, email, password) => {
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    const user = result.user;
+    await updateProfile(user, {
+      displayName: name,
+    });
+    console.log(user);
+    return { success: true, user };
+  } catch (error) {
+    return { success: false, error: error.message, code: error.code };
+  }
 };
-// * checking if the user is signed in 
+// * checking if the user is signed in
 
 const authStateHandler = (cb) => {
   try {
     const stateCheckHandler = onAuthStateChanged(auth, cb);
     return stateCheckHandler;
   } catch (error) {
-    console.error('Auth state error:', error);
+    console.error("Auth state error:", error);
 
     return null;
   }
@@ -42,132 +39,115 @@ const authStateHandler = (cb) => {
 
 // ** signing handler using password authentication
 
-const signinPasswordHandler = async (email, password)=>{
-    try {
-        const result = await signInWithEmailAndPassword(
-            auth,
-        email,
-    password
-    );
+const signinPasswordHandler = async (email, password) => {
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
     const user = result.user;
-    return {success:true, user}
-        
-    } catch (error) {
-        return {
-            success:false,
-            error:error.message,
-            code:error.code
-        }
-    }
+    return { success: true, user };
+  } catch (error) {
+    return {
+      success: false,
+      error: error.message,
+      code: error.code,
+    };
+  }
 };
 
-// * forgot password handler 
-const forgotPasswordHandler = async(email)=>{
-    return await sendPasswordResetEmail(auth, email)
-}
+// * forgot password handler
+const forgotPasswordHandler = async (email) => {
+  return await sendPasswordResetEmail(auth, email);
+};
 
 // * log out Handler
 
-const logOutHandler =()=>{
-    return signOut(auth)
-}
-// ** delete user 
+const logOutHandler = () => {
+  return signOut(auth);
+};
+// ** delete user
 
-const deleteUserHandler =()=>{
+const deleteUserHandler = () => {
+  const user = auth.currentUser;
 
-const user = auth.currentUser;
+  return deleteUser(user)
+    .then(() => {
+      // User deleted.
+      return { success: true };
+    })
+    .catch((error) => {
+      // An error ocurred
+      // ...
+      return { success: false, error: error.message, code: error.code };
+    });
+};
 
-return deleteUser(user).then(() => {
-  // User deleted.
-  return {success:true}
-}).catch((error) => {
-  // An error ocurred
-  // ...
-  return{ success:false, error: error.message, code: error.code} 
-});
-
-}
-
-
-// image upload handler 
+// image upload handler
 
 // Cloudinary image upload
 const imageUploadHandler = (file) => {
-    // ** data base name
-    const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-    //**  data preset name
-    const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+  // ** data base name
+  const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+  //**  data preset name
+  const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
-    // * image from from 
+  // * image from from
 
-    const formData = new FormData();
+  const formData = new FormData();
 
-    formData.append('file', file);
-    formData.append('upload_preset', uploadPreset);
+  formData.append("file", file);
+  formData.append("upload_preset", uploadPreset);
 
-    return fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,{
-        method:'POST',
-        body: formData
-    }
-)
-.then(response=>
-    response.json().then(result=>{
+  return fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    method: "POST",
+    body: formData,
+  })
+    .then((response) =>
+      response.json().then((result) => {
         if (!response.ok || !result.secure_url) {
-            throw new Error(
-                result.error?.message 
-                ||
-                'Image upload failed!' 
-            )
+          throw new Error(result.error?.message || "Image upload failed!");
         }
         return {
-            success: true,
-            url: result.secure_url
-        }
-    })
-).catch(error=>(
-    {
-        success:false,
-        error: error.message
-    }
-))
-
+          success: true,
+          url: result.secure_url,
+        };
+      }),
+    )
+    .catch((error) => ({
+      success: false,
+      error: error.message,
+    }));
 };
 
 // image update Handler
 
- const updateUserPhotoHandler = (photoURL) => {
+const updateUserPhotoHandler = (photoURL) => {
   const user = auth.currentUser;
 
   //   checking if the account is authentic
   if (!user) {
     return Promise.resolve({
-        success:false,
-        message:'please confirm your login!'
-    })
-  } 
-  return updateProfile(user, {photoURL})
-            .then(()=>(
-                {
-                    success:true,
-                    url: photoURL
-                }
-            ))
-            .catch(error=>(
-                {
-                    success:false,
-                    error:error.message,
-                    code:error.code
-                }
-            ))
+      success: false,
+      message: "please confirm your login!",
+    });
+  }
+  return updateProfile(user, { photoURL })
+    .then(() => ({
+      success: true,
+      url: photoURL,
+    }))
+    .catch((error) => ({
+      success: false,
+      error: error.message,
+      code: error.code,
+    }));
 };
 
 export {
-    registrationHandler,
-     signinPasswordHandler, 
-     forgotPasswordHandler,
-     authStateHandler,
-     logOutHandler,
-     deleteUserHandler,
-     imageUploadHandler,
-     updateUserPhotoHandler
-    }
+  registrationHandler,
+  signinPasswordHandler,
+  forgotPasswordHandler,
+  authStateHandler,
+  logOutHandler,
+  deleteUserHandler,
+  imageUploadHandler,
+  updateUserPhotoHandler,
+};

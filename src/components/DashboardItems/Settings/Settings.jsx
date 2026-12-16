@@ -12,11 +12,46 @@ import {
 } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { useAuth } from "../../../contexts/AuthContext/AuthContext";
+import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
+import useErrors from "../../../CustomHooks/useErrors/useErrors";
+import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
+import validator from './../../../validation/validator/validator';
 
 const Settings = () => {
   const { currentUser, updateUserPhotoHandler, imageUploadHandler } = useAuth();
+  const [data,,dataHandler, reset] = useDataPicker({file: null});
+  const {
+        errors,
+        setErrors, 
+        errorHandler,
+        cleanErrorHandler,
+        restErrorHandler
+  } = useErrors({file:''})
 
+const {isLoading, setIsLoading} = useNewsListing();
+// Profile image preview
+const [imagePreview, setImagePreview] = useState(currentUser?.photoURL||'');
 
+// grabbing image file
+const imageChangeHandler =(e)=>{
+  const {name, files} = e.target;
+  const file = files[0];
+  if(!file) return;
+  const validations = validator(null, null, null, file);
+  const result = validations[name];
+  if (!result.success) {
+    errorHandler(file, result.error);
+    dataHandler('file', null);
+    e.target.value =''
+    toast.error(result.error)
+    return;
+  }
+  dataHandler('file', file);
+  cleanErrorHandler('file');
+  const filePreview = URL.createObjectURL(file);
+  setImagePreview(filePreview);
+
+}
 
 
 
@@ -84,16 +119,18 @@ const Settings = () => {
       overflow-hidden shrink-0
     "
   >
-    {/* {  (
+    { imagePreview ? (
       <img
-        src={''}
+        src={imagePreview}
         alt="Profile preview"
         className="w-full h-full object-cover"
       />
-    ) : ( */}
+    ) : ( 
       <FaUser className="text-4xl text-slate-400" />
-    {/* )} */}
+     )
+    }
   </div>
+  
 
   <div
     className="
@@ -128,18 +165,19 @@ const Settings = () => {
       Choose Picture
 
       <input
+      name="file"
         type="file"
         accept="image/*"
         className="hidden"
-        onChange={''}
+        onChange={imageChangeHandler}
       />
     </label>
 
-    {/* {imageError && (
+    {errors.file && (
       <p className="text-sm text-red-500">
-        {imageError}
+        {errors.file}
       </p>
-    )} */}
+    )}
 
     {/* Upload Button */}
     <button
