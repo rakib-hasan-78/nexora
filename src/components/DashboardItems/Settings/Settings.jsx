@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 
 import {
@@ -15,45 +14,43 @@ import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
 import useErrors from "../../../CustomHooks/useErrors/useErrors";
 import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
-import validator from './../../../validation/validator/validator';
+import validator from "./../../../validation/validator/validator";
+import ProfilePictureChange from './../ProfilePictureChange/ProfilePictureChange';
 
 const Settings = () => {
   const { currentUser, updateUserPhotoHandler, imageUploadHandler } = useAuth();
-  const [data,,dataHandler, reset] = useDataPicker({file: null});
+  const [data, , dataHandler, reset] = useDataPicker({ file: null });
   const {
-        errors,
-        setErrors, 
-        errorHandler,
-        cleanErrorHandler,
-        restErrorHandler
-  } = useErrors({file:''})
+    errors,
+    setErrors,
+    errorHandler,
+    cleanErrorHandler,
+    restErrorHandler,
+  } = useErrors({ file: "" });
 
-const {isLoading, setIsLoading} = useNewsListing();
-// Profile image preview
-const [imagePreview, setImagePreview] = useState(currentUser?.photoURL||'');
+  const { isLoading, setIsLoading } = useNewsListing();
+  // Profile image preview
+  const [imagePreview, setImagePreview] = useState(currentUser?.photoURL || "");
 
-// grabbing image file
-const imageChangeHandler =(e)=>{
-  const {name, files} = e.target;
-  const file = files[0];
-  if(!file) return;
-  const validations = validator(null, null, null, file);
-  const result = validations[name];
-  if (!result.success) {
-    errorHandler(file, result.error);
-    dataHandler('file', null);
-    e.target.value =''
-    toast.error(result.error)
-    return;
-  }
-  dataHandler('file', file);
-  cleanErrorHandler('file');
-  const filePreview = URL.createObjectURL(file);
-  setImagePreview(filePreview);
-
-}
-
-
+  // grabbing image file
+  const imageChangeHandler = (e) => {
+    const { name, files } = e.target;
+    const file = files[0];
+    if (!file) return;
+    const validations = validator(null, null, null, file);
+    const result = validations[name];
+    if (!result.success) {
+      errorHandler(file, result.error);
+      dataHandler("file", null);
+      e.target.value = "";
+      toast.error(result.error);
+      return;
+    }
+    dataHandler("file", file);
+    cleanErrorHandler("file");
+    const filePreview = URL.createObjectURL(file);
+    setImagePreview(filePreview);
+  };
 
   return (
     <div className="w-full min-h-screen">
@@ -102,55 +99,53 @@ const imageChangeHandler =(e)=>{
             </p>
           </div>
 
-         {/* Profile Picture */}
-<div
-  className="
+          {/* Profile Picture */}
+          <div
+            className="
     flex flex-col 2xs:flex-row
     items-center gap-5
   "
->
-  {/* Image Preview */}
-  <div
-    className="
+          >
+            {/* Image Preview */}
+            <div
+              className="
       w-24 h-24 rounded-full
       bg-slate-200
       border-4 border-blue-500
       flex items-center justify-center
       overflow-hidden shrink-0
     "
-  >
-    { imagePreview ? (
-      <img
-        src={imagePreview}
-        alt="Profile preview"
-        className="w-full h-full object-cover"
-      />
-    ) : ( 
-      <FaUser className="text-4xl text-slate-400" />
-     )
-    }
-  </div>
-  
+            >
+              {imagePreview ? (
+                <img
+                  src={imagePreview}
+                  alt="Profile preview"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <FaUser className="text-4xl text-slate-400" />
+              )}
+            </div>
 
-  <div
-    className="
+            <div
+              className="
       flex flex-col gap-3
       items-center 2xs:items-start
     "
-  >
-    <div>
-      <h3 className="font-semibold text-slate-700">
-        Profile Picture
-      </h3>
+            >
+              <div>
+                <h3 className="font-semibold text-slate-700">
+                  Profile Picture
+                </h3>
 
-      <p className="text-sm text-slate-500">
-        Choose a new picture for your profile.
-      </p>
-    </div>
+                <p className="text-sm text-slate-500">
+                  Choose a new picture for your profile.
+                </p>
+              </div>
 
-    {/* Image Selection */}
-    <label
-      className="
+              {/* Image Selection */}
+              <label
+                className="
         cursor-pointer
         flex items-center gap-2
         px-4 py-2
@@ -160,31 +155,28 @@ const imageChangeHandler =(e)=>{
         transition-colors
         text-sm font-medium
       "
-    >
-      <FaCamera />
-      Choose Picture
+              >
+                <FaCamera />
+                Choose Picture
+                <input
+                  name="file"
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={imageChangeHandler}
+                />
+              </label>
 
-      <input
-      name="file"
-        type="file"
-        accept="image/*"
-        className="hidden"
-        onChange={imageChangeHandler}
-      />
-    </label>
+              {errors.file && (
+                <p className="text-sm text-red-500">{errors.file}</p>
+              )}
 
-    {errors.file && (
-      <p className="text-sm text-red-500">
-        {errors.file}
-      </p>
-    )}
-
-    {/* Upload Button */}
-    <button
-      type="button"
-      onClick={''}
-      disabled={''}
-      className="
+              {/* Upload Button */}
+              <button
+                type="button"
+                onClick={""}
+                disabled={""}
+                className="
         flex items-center gap-2
         px-5 py-2.5
         rounded-lg
@@ -195,12 +187,12 @@ const imageChangeHandler =(e)=>{
         transition-colors
         font-medium text-sm
       "
-    >
-      <FaSave />
-      {/* {isLoading ? "Uploading..." : "Update Picture"} */}
-    </button>
-  </div>
-</div>
+              >
+                <FaSave />
+                {/* {isLoading ? "Uploading..." : "Update Picture"} */}
+              </button>
+            </div>
+          </div>
 
           <div className="border-t border-slate-200/70" />
 
@@ -280,9 +272,7 @@ const imageChangeHandler =(e)=>{
           "
         >
           <div>
-            <h2 className="text-xl font-bold text-slate-800">
-              Email Address
-            </h2>
+            <h2 className="text-xl font-bold text-slate-800">Email Address</h2>
 
             <p className="text-sm text-slate-500 mt-1">
               Change the email address associated with your account.
@@ -368,29 +358,27 @@ const imageChangeHandler =(e)=>{
             </p>
           </div>
 
-          {[
-            "Current Password",
-            "New Password",
-            "Confirm New Password",
-          ].map((label) => (
-            <div key={label} className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-slate-700">
-                {label}
-              </label>
+          {["Current Password", "New Password", "Confirm New Password"].map(
+            (label) => (
+              <div key={label} className="flex flex-col gap-2">
+                <label className="text-sm font-semibold text-slate-700">
+                  {label}
+                </label>
 
-              <input
-                type="password"
-                placeholder={label}
-                className="
+                <input
+                  type="password"
+                  placeholder={label}
+                  className="
                   w-full px-4 py-3
                   rounded-lg bg-white/70
                   border border-slate-300
                   outline-none
                   focus:border-blue-500
                 "
-              />
-            </div>
-          ))}
+                />
+              </div>
+            ),
+          )}
 
           <div className="flex justify-end">
             <button
@@ -427,14 +415,12 @@ const imageChangeHandler =(e)=>{
           <div className="flex items-center gap-3">
             <FaExclamationTriangle className="text-red-600 text-xl" />
 
-            <h2 className="text-xl font-bold text-red-700">
-              Delete Account
-            </h2>
+            <h2 className="text-xl font-bold text-red-700">Delete Account</h2>
           </div>
 
           <p className="text-sm text-red-700 leading-relaxed">
-            Deleting your account is permanent. Your account and associated
-            data may be permanently removed. This action cannot be undone.
+            Deleting your account is permanent. Your account and associated data
+            may be permanently removed. This action cannot be undone.
           </p>
 
           <div>
@@ -455,6 +441,7 @@ const imageChangeHandler =(e)=>{
             </button>
           </div>
         </section>
+        <ProfilePictureChange />
       </div>
     </div>
   );
