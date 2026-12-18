@@ -9,7 +9,8 @@ import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import validator from "./../../../validation/validator/validator";
 
 const ProfilePictureChange = () => {
-    const { currentUser, updateUserPhotoHandler, imageUploadHandler } = useAuth();
+    const { currentUser, updateUserPhotoHandler, imageUploadHandler } 
+    = useAuth();
   const [data, , dataHandler, reset] = useDataPicker({ file: null });
   const {
     errors,
@@ -31,10 +32,10 @@ const ProfilePictureChange = () => {
     const validations = validator(null, null, null, file);
     const result = validations[name];
     if (!result.success) {
-      errorHandler(file, result.error);
-      dataHandler("file", null);
-      e.target.value = "";
-      toast.error(result.error);
+      errorHandler(name, result.error);
+      dataHandler(name, null);
+      // e.target.value = "";
+      // toast.error(result.error);
       return;
     }
     dataHandler("file", file);
@@ -42,6 +43,55 @@ const ProfilePictureChange = () => {
     const filePreview = URL.createObjectURL(file);
     setImagePreview(filePreview);
   };
+  // ** image update handler 
+  const imageUpdateHandler = (e) => {
+    e.preventDefault();
+    if(!currentUser) return toast.error(`please login your account first!`,{
+      position:'top-center'
+    })
+    if(!data.file) return toast.error(`select a file first!`,{
+      position:'top-center'
+    })
+
+    // ** file validation
+    const result = validator(null, null, null, data.file);
+    const newError= {
+      file: result.file.success ? '' : result.file.error,
+    }
+    setErrors(newError);
+
+    // ** valid data 
+
+    const isValid = Object.values(newError).every(error=>error==='');
+    if (!isValid) return;
+    cleanErrorHandler('file');
+    setIsLoading(true)
+    // ** if everything is okay 
+    imageUploadHandler(data.file)
+    .then((result) => {
+        if (!result.success) {
+          return toast.error(result.error)
+        }
+
+       return updateUserPhotoHandler(result.url)
+    })
+    .then((result) => {
+        if (!result.success) {
+         throw new Error(result.error)
+        }
+        reset();
+        restErrorHandler();
+        setImagePreview(result.url);
+        toast.success('profile picture updated successfully!')
+    })
+    .catch(error=>{
+      toast.error(error.message)
+    })
+    .finally(()=>{
+      setIsLoading(false);
+    })
+
+  } 
 
   return (
     <div className="scroll-mt-6
@@ -113,8 +163,8 @@ const ProfilePictureChange = () => {
 
           {/* Upload Button - functionality later */}
           <button
+          onClick={imageUpdateHandler}
             type="button"
-            disabled={!data.file}
             className="
               flex items-center gap-2
               px-5 py-2.5 rounded-lg
