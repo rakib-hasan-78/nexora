@@ -18,8 +18,10 @@ import {
 } from "react-icons/fa";
 
 import demo from "../../../assets/techSciHero.webp";
+import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 
 const DashboardSidebar = () => {
+  const{currentUser} = useAuth()
   const navigate = useNavigate();
   const navigation = [
     {
@@ -78,7 +80,7 @@ const DashboardSidebar = () => {
           shadow-lg
         ">
           <img
-            src={demo}
+            src={currentUser?.photoURL|| demo}
             alt="User profile"
             className="w-full h-full object-cover"
           />

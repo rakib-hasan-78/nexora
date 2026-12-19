@@ -12,6 +12,7 @@ import NoNews from "../../components/basic/NoNews/NoNews";
 
 import { useNavigate } from "react-router";
 import { useCustomData } from "../../CustomHooks/CustomData/CustomData";
+import { useAuth } from "../../contexts/AuthContext/AuthContext";
 
 const PieChartData = lazy(
   () => import("../../components/DashboardItems/PieChartData/PieChartData"),
@@ -26,6 +27,8 @@ const NewsActivityCard = lazy(
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
+  const {currentUser} = useAuth();
+  
 
   const {
     bookmark = [],
@@ -147,7 +150,7 @@ const DashboardLayout = () => {
                   object-cover
                   blur-sm scale-110
                 "
-                src={demo}
+                src={currentUser?.photoURL || demo}
                 alt="Profile cover"
               />
 
@@ -200,7 +203,7 @@ const DashboardLayout = () => {
                 >
                   <img
                     className="w-full h-full object-cover"
-                    src={demo}
+                    src={currentUser?.photoURL || demo}
                     alt="User profile"
                   />
                 </div>
@@ -226,7 +229,9 @@ const DashboardLayout = () => {
                         font-bold truncate
                       "
                     >
-                      User Name
+                      {
+                        currentUser?.displayName || 'user name'
+                      }
                     </h2>
 
                     <p
@@ -236,7 +241,7 @@ const DashboardLayout = () => {
                         text-gray-500 truncate
                       "
                     >
-                      @username
+                      @{(currentUser?.displayName)?.split(' ')[0] || 'username'}
                     </p>
                   </div>
 

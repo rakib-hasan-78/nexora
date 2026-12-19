@@ -34,8 +34,6 @@ const ProfilePictureChange = () => {
     if (!result.success) {
       errorHandler(name, result.error);
       dataHandler(name, null);
-      // e.target.value = "";
-      // toast.error(result.error);
       return;
     }
     dataHandler("file", file);
@@ -175,8 +173,17 @@ const ProfilePictureChange = () => {
               transition-colors font-medium text-sm
             "
           >
+          {
+             isLoading ?
+            <>
+              <span className="loading loading-spinner loading-sm"></span>
+              <span>submitting...</span>
+            </> :
+            <>
             <FaSave />
             Update Picture
+            </>
+          }
           </button>
 
         </div>
