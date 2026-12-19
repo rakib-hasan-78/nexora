@@ -92,14 +92,14 @@ const DashboardSidebar = () => {
             text-slate-800
             truncate
           ">
-            User Name
+            {currentUser?.displayName|| "user name"}
           </h2>
 
           <p className="
             text-sm text-slate-500
             truncate
           ">
-            @username
+            @{(currentUser?.displayName)?.split(' ')[0]|| "username"}
           </p>
         </div>
 
