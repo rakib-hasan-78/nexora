@@ -21,6 +21,7 @@ const NameChange = () => {
     restErrorHandler
   } = useErrors();
   const {isLoading, setIsLoading} = useNewsListing();
+  // change handler
   const changeHandler = e=>{
     const {name, value}=e.target;
     // data grabbing....
@@ -51,6 +52,9 @@ const NameChange = () => {
       }
 
     }
+  }
+  const nameUpdateHandler=e=>{
+    e.preventDefault();
   }
   return (
     <div className="scroll-mt-6
@@ -118,6 +122,7 @@ const NameChange = () => {
       {/* Update Personal Information */}
       <div className="flex justify-end">
         <button
+        onClick={nameUpdateHandler}
           type="button"
           className="
             flex items-center gap-2
