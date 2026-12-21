@@ -25,6 +25,7 @@ const CurrentEmailChange = () => {
   // custom loading hook
   const {isLoading, setIsLoading} = useNewsListing();
 
+  // data gabbing handler
   const changeHandler =e=>{
     const {name, value} = e.target;
     dataHandler(name, value);
@@ -47,6 +48,26 @@ const CurrentEmailChange = () => {
       return errorHandler(name, result.error)
     }
   };
+
+  // action handler 
+  const updateEmailHandler =e=>{
+    e.preventDefault();
+    // rehandling errors
+    const result = validator(null, data.email, null, null);
+    const newError={
+      email: result.email.success ? '' : result.email.error, 
+    }
+    setErrors(newError);
+    
+    const isValid = Object?.values(newError)?.every(error=>error==='');
+
+    if(!isValid) return;
+
+    // if isValid is true 
+    setIsLoading(true);
+    
+
+  }
 
   return (
     <div className="scroll-mt-6
@@ -119,6 +140,7 @@ const CurrentEmailChange = () => {
       {/* Update Email */}
       <div className="flex justify-end">
         <button
+          onClick={updateEmailHandler}
           type="button"
           disabled={errors.email || isLoading }
           className={`
