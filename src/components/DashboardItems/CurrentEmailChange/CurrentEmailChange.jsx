@@ -7,11 +7,12 @@ import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import { useAuth } from './../../../contexts/AuthContext/AuthContext';
 import validator from './../../../validation/validator/validator';
 import { MdErrorOutline } from 'react-icons/md';
+import { toast } from 'react-toastify';
 
 
 const CurrentEmailChange = () => {
   // custom auth hook
-  const {currentUser} = useAuth();
+  const {currentUser, emailUpdateHandler } = useAuth();
   // hook for data intercept 
   const [data,,dataHandler, reset] = useDataPicker({email:''});
   // custom error hook
@@ -65,7 +66,30 @@ const CurrentEmailChange = () => {
 
     // if isValid is true 
     setIsLoading(true);
-    
+    emailUpdateHandler(data.email)
+.then(response => {
+  if (response.success) {
+    toast.success('Your email has been updated!', {
+      position: 'top-center'
+    });
+
+    reset();
+    restErrorHandler();
+    return;
+  }
+
+  toast.error(response.message || response.error, {
+    position: 'top-center'
+  });
+})
+.catch(error => {
+  toast.error(error.message, {
+    position: 'top-center'
+  });
+})
+      .finally(()=>{
+        setIsLoading(false);
+      })
 
   }
 

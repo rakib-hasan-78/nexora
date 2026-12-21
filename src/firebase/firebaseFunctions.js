@@ -7,6 +7,7 @@ import {
   onAuthStateChanged,
   signOut,
   deleteUser,
+  verifyBeforeUpdateEmail,
 } from "firebase/auth";
 import { auth } from "./firebase.init";
 
@@ -166,8 +167,8 @@ const emailUpdateHandler = (newEmail) => {
       message: `please confirm your login first!`,
     });
   return updateEmail(user, newEmail)
-    .then((response) => {
-      return { success: true, email: response.email };
+    .then(() => {
+      return { success: true, email:newEmail };
     })
     .catch((error) => {
       return { success: false, error: error.message, code: error.code };
