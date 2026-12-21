@@ -19,7 +19,9 @@ import classroom from '../.././assets/class.png';
 import AsideLogin from './../../components/shared/AsideLogin/AsideLogin';
 import MainContentSkeleton from "../../components/Skeletons/MainContentSkeleton/MainContentSkeleton";
 
+
 const HomeLayout = () => {
+  
   const newsData = use(data);
   const sliderData = newsData.filter((data) => data.tags.includes("politics"));
   const trendyNews = newsData.filter((data) => data.others.is_trending);
@@ -60,7 +62,10 @@ const HomeLayout = () => {
       <div className="3xs:w-full lg:w-10/12 my-5 py-2 grid grid-cols-12 items-start gap-3">
         {/* left aside */}
         <aside className="3xs:col-span-12 lg:col-span-4 sticky top-0 h-fit flex flex-wrap items-center justify-start gap-3 py-8 ">
+        {
+  
           <AsideLogin />
+        }
           <HomeLeftBar classname={`3xs:w-full lg:w-11/12`} />
           <div className="w-11/12">
           <img src={classroom} alt="class-room" />

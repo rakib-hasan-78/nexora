@@ -18,7 +18,10 @@ import ErrorPage from "../components/basic/Error/ErrorPage/ErrorPage";
 
 
 
+
 const router = createBrowserRouter([
+
+
 
   {
     path: "/",

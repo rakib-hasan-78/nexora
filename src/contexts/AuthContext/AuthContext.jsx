@@ -1,7 +1,7 @@
 import React, { createContext, useEffect, useState } from 'react';
 import { useContext } from 'react';
 import { forgotPasswordHandler, registrationHandler, signinPasswordHandler, authStateHandler, logOutHandler, imageUploadHandler,emailUpdateHandler,
-     updateUserPhotoHandler, nameChangeHandler } from '../../firebase/firebaseFunctions';
+     updateUserPhotoHandler, nameChangeHandler,verifyBeforeUpdateEmail } from '../../firebase/firebaseFunctions';
 import { toast } from 'react-toastify';
 
 
@@ -33,7 +33,8 @@ useEffect(() => {
         imageUploadHandler,
      updateUserPhotoHandler,
      emailUpdateHandler,
-     nameChangeHandler
+     nameChangeHandler,
+     verifyBeforeUpdateEmail
     }
     return (
         <AuthManagement.Provider value={value}>

@@ -160,19 +160,24 @@ const nameChangeHandler = (name) => {
 
 const emailUpdateHandler = (newEmail) => {
   const user = auth.currentUser;
-  //  checking whether the user is logged-in
-  if (!user)
+
+  if (!user) {
     return Promise.resolve({
       success: false,
-      message: `please confirm your login first!`,
+      message: "Please sign in first!",
     });
-  return updateEmail(user, newEmail)
-    .then(() => {
-      return { success: true, email:newEmail };
-    })
-    .catch((error) => {
-      return { success: false, error: error.message, code: error.code };
-    });
+  }
+
+  return verifyBeforeUpdateEmail(user, newEmail)
+    .then(() => ({
+      success: true,
+      email: newEmail,
+    }))
+    .catch((error) => ({
+      success: false,
+      error: error.message,
+      code: error.code,
+    }));
 };
 
 export {
@@ -186,4 +191,5 @@ export {
   updateUserPhotoHandler,
   nameChangeHandler,
   emailUpdateHandler,
+  verifyBeforeUpdateEmail
 };

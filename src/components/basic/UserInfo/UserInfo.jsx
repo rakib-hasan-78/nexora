@@ -65,13 +65,12 @@ const UserInfo = () => {
         </ul>
       </div>
 
-      {/* User Name */}
+      {/* User Name
       <div className="text-xl">
-        <span className="text-base">hello</span>{" "}
-        <span className="uppercase font-bold italic text-pink-500">
+        <span className="uppercase italic text-zinc-500/65">
           {userName}!
         </span>
-      </div>
+      </div> */}
     </div>
   );
 };

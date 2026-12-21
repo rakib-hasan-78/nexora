@@ -16,8 +16,10 @@ import { IoBookmarkSharp } from "react-icons/io5";
 import { CiShare2 } from "react-icons/ci";
 import { useCustomData } from "../../../CustomHooks/CustomData/CustomData";
 import { toast } from "react-toastify";
+import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 
 const NewsDetails = () => {
+  const {currentUser} = useAuth();
   const navigate = useNavigate();
   const articleData = useLoaderData();
 
@@ -110,6 +112,9 @@ const NewsDetails = () => {
    } 
 
   return (
+    <>
+    {
+    currentUser &&
     <div className="w-full flex flex-col items-center">
 
       <main className="w-full lg:w-10/12 flex-1 px-3 2xs:px-4 xs:px-5 sm:px-6 lg:px-0">
@@ -281,6 +286,8 @@ const NewsDetails = () => {
       </main>
 
     </div>
+    }
+    </>
   );
 };
 

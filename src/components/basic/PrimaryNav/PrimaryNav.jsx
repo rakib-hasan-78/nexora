@@ -1,7 +1,9 @@
 import React from 'react';
 import { NavLink } from 'react-router';
+import { useAuth } from '../../../contexts/AuthContext/AuthContext';
 
 const PrimaryNav = () => {
+    const {currentUser} = useAuth();
     return (
         <div className='w-full flex justify-end space-x-3.5'>
             <NavLink
@@ -58,7 +60,8 @@ const PrimaryNav = () => {
             >
             sports
             </NavLink>
-
+            {
+            currentUser &&
             <NavLink
             to={`/auth/dashboard`}
             className={({isActive})=>
@@ -69,6 +72,7 @@ const PrimaryNav = () => {
             >
             dashboard
             </NavLink>
+            }
 
             <NavLink
             className={({isActive})=>
