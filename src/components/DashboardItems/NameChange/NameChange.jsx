@@ -120,7 +120,7 @@ const NameChange = () => {
       {/* Username */}
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold text-slate-700">
-          changed name
+          updated name
         </label>
 
         <input
@@ -129,15 +129,17 @@ const NameChange = () => {
           value={data.name}
           onChange={changeHandler}
           placeholder="Enter your username"
-          className="
+          className={
+            `
             w-full px-4 py-3
             rounded-lg
             bg-white/70
             border border-slate-300
             outline-none
-            focus:border-blue-500
+            ${errors.name ? 'focus:border-pink-500':'focus:border-blue-500'}
             focus:ring-2 focus:ring-blue-100
-          "
+          `
+          }
         />
       </div>
       {
@@ -154,16 +156,17 @@ const NameChange = () => {
         <button
         onClick={nameUpdateHandler}
           type="button"
-          className="
+          disabled={errors.name || isLoading }
+          className={`
             flex items-center gap-2
             px-5 py-3
             rounded-lg
-            bg-blue-600 text-white
-            hover:bg-blue-700
             transition-colors
             font-medium text-sm
-            cursor-pointer
-          "
+            ${errors.name || isLoading ? 'cursor-not-allowed bg-stone-700 text-stone-300':'cursor-pointer bg-blue-600 text-white hover:bg-blue-700' }
+            
+            
+          `}
         >
         {
           isLoading ? 
