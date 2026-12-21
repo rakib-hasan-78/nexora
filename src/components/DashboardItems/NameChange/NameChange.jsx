@@ -7,11 +7,10 @@ import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
 import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import validator from './../../../validation/validator/validator';
 import { MdErrorOutline } from "react-icons/md";
-import { nameChangeHandler } from "../../../firebase/firebaseFunctions";
 import { toast } from "react-toastify";
 
 const NameChange = () => {
-  const {currentUser} = useAuth();
+  const {currentUser, nameChangeHandler} = useAuth();
   const [
     data, ,dataHandler, reset
   ] = useDataPicker({name:''});

@@ -8,8 +8,7 @@ import {
   signOut,
   deleteUser,
 } from "firebase/auth";
-import { auth, } from "./firebase.init";
-
+import { auth } from "./firebase.init";
 
 // password based authentication signup
 const registrationHandler = async (name, email, password) => {
@@ -20,8 +19,7 @@ const registrationHandler = async (name, email, password) => {
       displayName: name,
     });
     return { success: true, user };
-  } 
-  catch (error) {
+  } catch (error) {
     return { success: false, error: error.message, code: error.code };
   }
 };
@@ -141,39 +139,40 @@ const updateUserPhotoHandler = (photoURL) => {
       code: error.code,
     }));
 };
-// ** name update function 
-const nameChangeHandler = (name)=>{
+// ** name update function
+const nameChangeHandler = (name) => {
   const user = auth.currentUser;
   if (!user) {
     return Promise.resolve({
-      success:false,
-      message:'please confirm your login'
-    })
+      success: false,
+      message: "please confirm your login",
+    });
   }
-  return updateProfile(user,{displayName: name})
-        .then(()=>{
-
-          return {success:true, presentName: user.displayName  }
-        })
-        .catch(error=>{
-          return{success:false, error:error.message, code:error.code}
-        })
-
+  return updateProfile(user, { displayName: name })
+    .then(() => {
+      return { success: true, presentName: user.displayName };
+    })
+    .catch((error) => {
+      return { success: false, error: error.message, code: error.code };
+    });
 };
 
-const emailUpdateHandler = (newEmail)=>{
-   const user = auth.currentUser;
+const emailUpdateHandler = (newEmail) => {
+  const user = auth.currentUser;
   //  checking whether the user is logged-in
-  if(!user) return Promise.resolve({
-    success:false,
-    message:`please confirm your login first!`, 
-  });
-  return updateEmail(user, {
-    success:true,
-    email: newEmail
-  });
+  if (!user)
+    return Promise.resolve({
+      success: false,
+      message: `please confirm your login first!`,
+    });
+  return updateEmail(user, newEmail)
+    .then((response) => {
+      return { success: true, email: response.email };
+    })
+    .catch((error) => {
+      return { success: false, error: error.message, code: error.code };
+    });
 };
-
 
 export {
   registrationHandler,
