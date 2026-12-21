@@ -84,7 +84,7 @@ const CurrentEmailChange = () => {
       {/* New Email */}
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold text-slate-700">
-          New Email
+          updated Email
         </label>
 
         <input
@@ -93,13 +93,17 @@ const CurrentEmailChange = () => {
           name="email"
           type="email"
           placeholder="Enter your new email"
-          className="
+          className={`
             w-full px-4 py-3
             rounded-lg bg-white/70
             border border-slate-300
             outline-none
-            focus:border-blue-500
-          "
+            ${errors.email ?
+            'focus:border-pink-500':
+            'focus:border-blue-500' 
+            }
+            
+          `}
         />
         {
           errors.email &&
@@ -116,17 +120,31 @@ const CurrentEmailChange = () => {
       <div className="flex justify-end">
         <button
           type="button"
-          className="
+          disabled={errors.email || isLoading }
+          className={`
             flex items-center gap-2
             px-5 py-3 rounded-lg
-            bg-blue-600 text-white
-            hover:bg-blue-700
+            ${
+              errors.email || isLoading ?
+              'bg-zinc-600 text-zinc-300 cursor-not-allowed' :
+              'bg-blue-600 text-white hover:bg-blue-700 cursor-pointer'
+            }
+            
             transition-colors
             font-medium text-sm
-          "
+          `}
         >
+        {
+          isLoading ? 
+          <>
+          <span className="loading loading-spinner loading-sm"></span>
+          <span>updating ....</span>
+          </> : 
+          <>
           <FaEnvelope />
           Update Email
+          </>
+        }
         </button>
       </div>
     </div>
