@@ -7,8 +7,8 @@ import {
   signOut,
   deleteUser,
 } from "firebase/auth";
-import { auth, storage } from "./firebase.init";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { auth, } from "./firebase.init";
+
 
 // password based authentication signup
 const registrationHandler = async (name, email, password) => {
@@ -18,9 +18,9 @@ const registrationHandler = async (name, email, password) => {
     await updateProfile(user, {
       displayName: name,
     });
-    console.log(user);
     return { success: true, user };
-  } catch (error) {
+  } 
+  catch (error) {
     return { success: false, error: error.message, code: error.code };
   }
 };
@@ -140,6 +140,25 @@ const updateUserPhotoHandler = (photoURL) => {
       code: error.code,
     }));
 };
+// ** name update function 
+const nameChangeHandler = (name)=>{
+  const user = auth.currentUser;
+  if (!user) {
+    return Promise.resolve({
+      success:false,
+      message:'please confirm your login'
+    })
+  }
+  return updateProfile(user,{displayName: name})
+        .then(()=>{
+
+          return {success:true, presentName: user.displayName  }
+        })
+        .catch(error=>{
+          return{success:false, error:error.message, code:error.code}
+        })
+
+}
 
 export {
   registrationHandler,
@@ -150,4 +169,5 @@ export {
   deleteUserHandler,
   imageUploadHandler,
   updateUserPhotoHandler,
+  nameChangeHandler,
 };

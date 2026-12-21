@@ -7,11 +7,13 @@ import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
 import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import validator from './../../../validation/validator/validator';
 import { MdErrorOutline } from "react-icons/md";
+import { nameChangeHandler } from "../../../firebase/firebaseFunctions";
+import { toast } from "react-toastify";
 
 const NameChange = () => {
   const {currentUser} = useAuth();
   const [
-    data,setData ,dataHandler, reset
+    data, ,dataHandler, reset
   ] = useDataPicker({name:''});
   const {
     errors,
@@ -55,6 +57,34 @@ const NameChange = () => {
   }
   const nameUpdateHandler=e=>{
     e.preventDefault();
+    const result = validator(data.name, null, null, null);
+    const newError ={
+      name: result.name.success ? '' : result.name.error
+    }
+    setErrors(newError);
+    const isValid = Object.values(newError).every(error=> error==='');
+    if(!isValid) return;
+    setIsLoading(true);
+    nameChangeHandler(data.name)
+    .then((result) => {
+      if (result.success) {
+        toast.success(`Name updated to ${result.presentName}!`,{
+          position:'top-center'
+        });
+
+        reset();
+        restErrorHandler();
+        return;
+      }
+    })
+    .catch(error=>{
+      return toast.error(error.message,{
+        position:'top-center'
+      })
+    })
+    .finally(()=>{
+      setIsLoading(false);
+    })
   }
   return (
     <div className="scroll-mt-6

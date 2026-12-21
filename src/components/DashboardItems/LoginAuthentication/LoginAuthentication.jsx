@@ -86,7 +86,6 @@ const LoginAuthentication = () => {
         reset();
         // reset validation 
         restErrorHandler()
-        console.log(user);
         return;
       } else {
         return toast.error(result.error)
