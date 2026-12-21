@@ -8,6 +8,7 @@ import useErrors from "../../../CustomHooks/useErrors/useErrors";
 import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
 import validator from "./../../../validation/validator/validator";
 
+
 const ProfilePictureChange = () => {
     const { currentUser, updateUserPhotoHandler, imageUploadHandler } 
     = useAuth();
@@ -22,7 +23,9 @@ const ProfilePictureChange = () => {
 
   const { isLoading, setIsLoading } = useNewsListing();
   // Profile image preview
-  const [imagePreview, setImagePreview] = useState(currentUser?.photoURL || "");
+  const [imagePreview, setImagePreview] = useState("");
+
+
 
   // grabbing image file
   const imageChangeHandler = (e) => {
@@ -79,7 +82,7 @@ const ProfilePictureChange = () => {
         }
         reset();
         restErrorHandler();
-        setImagePreview(result.url);
+        setImagePreview(result?.url);
         toast.success('profile picture updated successfully!')
     })
     .catch(error=>{
@@ -90,6 +93,8 @@ const ProfilePictureChange = () => {
     })
 
   } 
+
+  const displayedImage = imagePreview || currentUser?.photoURL || ''
 
   return (
     <div className="scroll-mt-6
@@ -119,9 +124,9 @@ const ProfilePictureChange = () => {
           flex items-center justify-center
           overflow-hidden shrink-0
         ">
-          {imagePreview ? (
+          {displayedImage ? (
             <img
-              src={imagePreview}
+              src={displayedImage}
               alt="Profile preview"
               className="w-full h-full object-cover"
             />

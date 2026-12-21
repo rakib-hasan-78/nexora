@@ -10,6 +10,8 @@ import NameChange from './../NameChange/NameChange';
 import CurrentEmailChange from './../CurrentEmailChange/CurrentEmailChange';
 import PasswordAndSecurity from './../PasswordAndSecurity/PasswordAndSecurity';
 import DeleteAccount from './../DeleteAccount/DeleteAccount';
+import ErrorBoundary from './../../basic/Error/ErrorBoundary/ErrorBoundary';
+import CardErrorFallback from './../../basic/Error/CardErrorFallback/CardErrorFallback';
 
 const Settings = () => {
 
@@ -61,7 +63,9 @@ const Settings = () => {
           </div>
 
           {/* Profile Picture */}
-        <ProfilePictureChange />
+          <ErrorBoundary>
+          <ProfilePictureChange />
+          </ErrorBoundary>
 
           <div className="border-t border-slate-200/70" />
 
@@ -91,7 +95,9 @@ const Settings = () => {
           </div>
 
           {/* Current Email change*/}
+          <ErrorBoundary fallback={ <CardErrorFallback/> }>
           <CurrentEmailChange />
+          </ErrorBoundary>
 
         </section>
 

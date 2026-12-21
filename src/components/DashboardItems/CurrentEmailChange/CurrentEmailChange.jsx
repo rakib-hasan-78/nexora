@@ -1,8 +1,53 @@
 
 import React from "react";
 import { FaEnvelope } from "react-icons/fa";
+import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
+import useErrors from "../../../CustomHooks/useErrors/useErrors";
+import useNewsListing from "../../../CustomHooks/useNewsListing/useNewsListing";
+import { useAuth } from './../../../contexts/AuthContext/AuthContext';
+import validator from './../../../validation/validator/validator';
+import { MdErrorOutline } from 'react-icons/md';
+
 
 const CurrentEmailChange = () => {
+  // custom auth hook
+  const {currentUser} = useAuth();
+  // hook for data intercept 
+  const [data,,dataHandler, reset] = useDataPicker({email:''});
+  // custom error hook
+  const {
+    errors, 
+    setErrors,
+    errorHandler,
+    cleanErrorHandler, 
+    restErrorHandler
+  } = useErrors({email:''});
+  // custom loading hook
+  const {isLoading, setIsLoading} = useNewsListing();
+
+  const changeHandler =e=>{
+    const {name, value} = e.target;
+    dataHandler(name, value);
+    if (name==='email') {
+      if (!value.trim()) {
+        return cleanErrorHandler(name);
+      }
+      const validations = validator(null, name==='email'?value:data.email, null, null);
+      if (currentUser?.email.trim().toLowerCase()===value.trim().toLowerCase()) {
+        return setErrors(prev=>({
+          ...prev,
+          [name]:`you're currently using this email, try another!`
+        }));
+      }
+      // accessing all errors
+      const result = validations[name];
+      if (result.success) {
+        return cleanErrorHandler(name);
+      }
+      return errorHandler(name, result.error)
+    }
+  };
+
   return (
     <div className="scroll-mt-6
             p-4 2xs:p-6 sm:p-8
@@ -16,8 +61,10 @@ const CurrentEmailChange = () => {
         <label className="text-sm font-semibold text-slate-700">
           Current Email
         </label>
-
+       
         <input
+          value={currentUser?.email || '' }
+          disabled
           type="email"
           placeholder="Current email address"
           className="
@@ -26,8 +73,12 @@ const CurrentEmailChange = () => {
             border border-slate-300
             outline-none
             focus:border-blue-500
+            text-black/30
+            italic
+            cursor-not-allowed
           "
         />
+        
       </div>
 
       {/* New Email */}
@@ -37,6 +88,9 @@ const CurrentEmailChange = () => {
         </label>
 
         <input
+        onChange={changeHandler}
+          value={data.email}
+          name="email"
           type="email"
           placeholder="Enter your new email"
           className="
@@ -47,6 +101,15 @@ const CurrentEmailChange = () => {
             focus:border-blue-500
           "
         />
+        {
+          errors.email &&
+          <div className="w-full flex flex-row items-center space-x-1.5 pl-1 text-pink-500">
+          <MdErrorOutline />
+          <span className="text-[10px]">
+          {errors.email}
+          </span>
+          </div>
+        }
       </div>
 
       {/* Update Email */}

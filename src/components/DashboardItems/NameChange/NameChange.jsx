@@ -103,7 +103,7 @@ const NameChange = () => {
         <input
           type="text"
           disabled
-          value={currentUser?.displayName}
+          value={currentUser?.displayName || ''}
           placeholder="Enter your full name"
           className="
             w-full px-4 py-3
@@ -113,6 +113,9 @@ const NameChange = () => {
             outline-none
             focus:border-blue-500
             focus:ring-2 focus:ring-blue-100
+            text-black/40
+            italic
+            cursor-not-allowed
           "
         />
       </div>
