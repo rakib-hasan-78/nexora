@@ -162,10 +162,21 @@ const NameChange = () => {
             hover:bg-blue-700
             transition-colors
             font-medium text-sm
+            cursor-pointer
           "
         >
+        {
+          isLoading ? 
+          <>
+            <span  className="loading loading-spinner loading-sm"></span>
+            <span >updating .....</span>
+          </>
+          :
+          <>
           <FaSave />
           Update Information
+          </>
+        }
         </button>
       </div>
     </div>
