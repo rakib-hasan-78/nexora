@@ -64,7 +64,7 @@ const UserInfo = () => {
           </li>
         </ul>
       </div>
-
+{/* user name  */}
       {/* User Name
       <div className="text-xl">
         <span className="uppercase italic text-zinc-500/65">
