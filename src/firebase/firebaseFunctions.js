@@ -3,7 +3,7 @@ import {
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   updateProfile,
-  updateEmail,
+  updatePassword,
   onAuthStateChanged,
   signOut,
   deleteUser,
@@ -180,6 +180,18 @@ const emailUpdateHandler = (newEmail) => {
     }));
 };
 
+// updatePassword handler 
+
+const updatePasswordHandler =(newPassword)=>{
+  const user = auth.currentUser;
+  updatePassword(user, newPassword)
+  .then(()=>{
+    return {success:true}
+  }).catch((error)=>{
+    return{success:false, message:error.message, code:error.code}
+  })
+}
+
 export {
   registrationHandler,
   signinPasswordHandler,
@@ -191,5 +203,6 @@ export {
   updateUserPhotoHandler,
   nameChangeHandler,
   emailUpdateHandler,
-  verifyBeforeUpdateEmail
+  verifyBeforeUpdateEmail,
+  updatePasswordHandler
 };

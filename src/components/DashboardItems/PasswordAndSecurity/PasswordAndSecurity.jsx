@@ -1,8 +1,10 @@
 
 import React from "react";
 import { FaLock } from "react-icons/fa";
+import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 
 const PasswordAndSecurity = () => {
+  const {currentUser} = useAuth();
   return (
             
     <div className="scroll-mt-6
@@ -12,7 +14,7 @@ const PasswordAndSecurity = () => {
             border border-white/40
             shadow-xl
             flex flex-col gap-6">
-      {["New Password", "Confirm New Password"].map((label) => (
+      {["Current Password","New Password", "Confirm New Password"].map((label) => (
         <div key={label} className="flex flex-col gap-2">
           <label className="text-sm font-semibold text-slate-700">
             {label}
