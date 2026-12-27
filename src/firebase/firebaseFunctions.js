@@ -3,11 +3,13 @@ import {
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   updateProfile,
-  updatePassword,
   onAuthStateChanged,
   signOut,
   deleteUser,
   verifyBeforeUpdateEmail,
+  updatePassword,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
 } from "firebase/auth";
 import { auth } from "./firebase.init";
 
@@ -182,15 +184,41 @@ const emailUpdateHandler = (newEmail) => {
 
 // updatePassword handler 
 
-const updatePasswordHandler =(newPassword)=>{
-  const user = auth.currentUser;
-  updatePassword(user, newPassword)
+const updatePasswordHandler =(user, newPassword)=>{
+  return updatePassword(user, newPassword)
   .then(()=>{
     return {success:true}
   }).catch((error)=>{
-    return{success:false, message:error.message, code:error.code}
+    return{success:false, error:error.message, code:error.code}
   })
 }
+
+const updateCurrentPassword=(currentPassword, newPassword)=>{
+  const user = auth.currentUser;
+  if (!user) {
+    return Promise.resolve({
+      success:false,
+      error:'No authenticated user found!'
+    })
+  }
+  const userCredential = EmailAuthProvider.credential(
+    user.email,  currentPassword
+  );
+
+  return reauthenticateWithCredential(user, userCredential)
+        .then(()=>{
+         return updatePasswordHandler(user, newPassword)
+        })
+        .catch((error)=>{
+          return {
+            success:false,
+            code: error.code,
+            error:error.message
+          }
+        })
+
+}
+
 
 export {
   registrationHandler,
@@ -204,5 +232,6 @@ export {
   nameChangeHandler,
   emailUpdateHandler,
   verifyBeforeUpdateEmail,
-  updatePasswordHandler
+  updatePasswordHandler,
+  updateCurrentPassword
 };
