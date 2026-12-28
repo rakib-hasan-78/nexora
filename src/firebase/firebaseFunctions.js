@@ -91,7 +91,12 @@ const imageUploadHandler = (file) => {
   //**  data preset name
   const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
+  // ** debugging issue 
+  console.log("Cloud name:", JSON.stringify(cloudName));
+  console.log("Upload preset:", JSON.stringify(uploadPreset));
+  
   // * image from from
+
 
   const formData = new FormData();
 
