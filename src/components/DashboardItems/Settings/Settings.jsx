@@ -16,8 +16,6 @@ import { auth } from "../../../firebase/firebase.init";
 
 const Settings = () => {
 
-  const au = auth;
-  console.log(au.currentUser);
 
   return (
     <div className="w-full min-h-screen">

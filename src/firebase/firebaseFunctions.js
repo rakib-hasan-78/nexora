@@ -76,7 +76,7 @@ const deleteUserHandler = () => {
       return { success: true };
     })
     .catch((error) => {
-      // An error ocurred
+      // An error occurred
       // ...
       return { success: false, error: error.message, code: error.code };
     });
@@ -90,13 +90,8 @@ const imageUploadHandler = (file) => {
   const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
   //**  data preset name
   const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
-
-  // ** debugging issue 
-  console.log("Cloud name:", JSON.stringify(cloudName));
-  console.log("Upload preset:", JSON.stringify(uploadPreset));
   
   // * image from from
-
 
   const formData = new FormData();
 

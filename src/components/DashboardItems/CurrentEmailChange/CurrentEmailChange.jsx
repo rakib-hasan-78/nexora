@@ -229,6 +229,7 @@ const CurrentEmailChange = () => {
             }
             transition-colors
             font-medium text-sm
+            
           `}
         >
           {isLoading ? (

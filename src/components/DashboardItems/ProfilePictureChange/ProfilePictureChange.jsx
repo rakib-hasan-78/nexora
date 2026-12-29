@@ -176,6 +176,7 @@ const ProfilePictureChange = () => {
               disabled:opacity-50
               disabled:cursor-not-allowed
               transition-colors font-medium text-sm
+              cursor-pointer
             "
           >
           {
