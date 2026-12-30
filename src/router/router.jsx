@@ -14,6 +14,7 @@ import Settings from "../components/DashboardItems/Settings/Settings";
 import Registration from "../components/basic/Registration/Registration";
 import LoginAuthentication from "../components/DashboardItems/LoginAuthentication/LoginAuthentication";
 import ErrorPage from "../components/basic/Error/ErrorPage/ErrorPage";
+import ProtectedRouter from "./ProtectedRouter/ProtectedRouter";
 
 
 
@@ -51,7 +52,12 @@ const router = createBrowserRouter([
       },
       {
         path: "news/:id",
-        element: <NewsDetails />,
+        element:<ProtectedRouter>
+
+        <NewsDetails />,
+        </ProtectedRouter>,
+                
+
         loader: ({ params }) => {
           return fetch("/data/news.json")
             .then((res) => res.json())
@@ -87,7 +93,10 @@ const router = createBrowserRouter([
         {
             path:'dashboard',
             element: 
+              <ProtectedRouter>
               <Dashboard />,
+              </ProtectedRouter>,
+              
             handle:{
               handleHeader:true,
               headerLogoSection:false,
@@ -100,7 +109,10 @@ const router = createBrowserRouter([
         },
         {
           path:'settings',
-          element: <Settings/>,
+          element:
+                   <Settings/>,
+                    
+
           handle:{
             handleHeader:false,
             isCta: false,

@@ -2,6 +2,7 @@ import React from "react";
 import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
+import demo from '../../../assets/NoNews.gif'
 
 const UserInfo = () => {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ const UserInfo = () => {
               alt="User profile"
               src={
                 currentUser?.photoURL ||
-                "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                demo
               }
             />
           </div>

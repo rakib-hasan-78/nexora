@@ -17,7 +17,7 @@ import {
   FaEnvelope,
 } from "react-icons/fa";
 
-import demo from "../../../assets/techSciHero.webp";
+import demo from "../../../assets/noNews.gif";
 import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 
 const DashboardSidebar = () => {
@@ -72,13 +72,18 @@ const DashboardSidebar = () => {
         border-b border-white/40
       ">
 
-        <div className="
+        <div className={`
           w-20 h-20
           rounded-full
           overflow-hidden
-          border-4 border-blue-500
+          border-4
+          ${currentUser?.photoURL ?
+          ' border-blue-500'
+          :
+          ''
+          }
           shadow-lg
-        ">
+        `}>
           <img
             src={currentUser?.photoURL|| demo}
             alt="User profile"

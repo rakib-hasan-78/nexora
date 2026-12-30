@@ -158,14 +158,14 @@ const NameChange = () => {
         <button
         onClick={nameUpdateHandler}
           type="button"
-          disabled={errors.name || isLoading }
+          disabled={errors.name || isLoading || !data.name }
           className={`
             flex items-center gap-2
             px-5 py-3
             rounded-lg
             transition-colors
             font-medium text-sm
-            ${errors.name || isLoading ? 'cursor-not-allowed bg-stone-700 text-stone-300':'cursor-pointer bg-blue-600 text-white hover:bg-blue-700' }
+            ${errors.name || isLoading || !data.name ? 'cursor-not-allowed bg-stone-700 text-stone-300':'cursor-pointer bg-blue-600 text-white hover:bg-blue-700' }
             
             
           `}

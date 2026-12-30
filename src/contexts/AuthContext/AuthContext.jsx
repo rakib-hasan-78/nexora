@@ -10,11 +10,12 @@ export const useAuth =()=> useContext(AuthManagement);
 
 const AuthContext = ({children}) => {
     const [currentUser, setCurrentUser] = useState(null);
-
+    const [authLoading, setAuthLoading] = useState(true);
 
 useEffect(() => {
   const unsubscribe = authStateHandler((user) => {
     setCurrentUser(user);
+     setAuthLoading(false);
   });
 
   return () => {
@@ -25,6 +26,7 @@ useEffect(() => {
 }, []);
     
     const value ={
+      authLoading,
         currentUser,
         registrationHandler,
         signinPasswordHandler,

@@ -144,7 +144,10 @@ const PasswordAndSecurity = () => {
       <div className="flex justify-end">
         <button
         onClick={passwordChangeHandler}
-          disabled={isLoading || errors[name]}
+          disabled={isLoading ||
+           !data.currentPassword ||
+            !data.newPassword ||
+             !data.confirmPassword}
           type="button"
           className={`
             flex items-center gap-2
@@ -153,7 +156,14 @@ const PasswordAndSecurity = () => {
             
             transition-colors
             font-medium text-sm
-            ${isLoading ? 'bg-blue-600 hover:bg-blue-700 cursor-pointer': 'bg-zinc-600 cursor-not-allowed'}
+            ${  isLoading ||
+  !data.currentPassword ||
+  !data.newPassword ||
+  !data.confirmPassword ? 
+            'bg-zinc-600 cursor-not-allowed'
+            :
+            'bg-blue-600 hover:bg-blue-700 cursor-pointer'
+            }
           `}
         >
         {

@@ -3,6 +3,7 @@ import { HiArrowLongLeft, HiArrowLongRight } from "react-icons/hi2";
 import NewsToast from "./../../basic/NewsToast/NewsToast";
 import useSlideContent from "../../../CustomHooks/useSlideContent/useSlideContent";
 
+
 const DisplayNewsSection = ({ sectionTitle, newsData }) => {
   const 
   {
@@ -41,10 +42,12 @@ const DisplayNewsSection = ({ sectionTitle, newsData }) => {
       <div className="grid 3xs:grid-cols-1  lg:grid-cols-2  gap-4  lg:p-2 3xs:h-48 lg:h-auto 3xs:overflow-scroll lg:overflow-hidden ">
       {
         totalItems.map(item=>(
+            
             <NewsToast 
             key={item.id}
             news={item}
              />
+            
         ))
       }
       </div>

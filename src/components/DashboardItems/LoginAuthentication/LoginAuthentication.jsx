@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { MdErrorOutline } from "react-icons/md";
 import useDataPicker from "../../../CustomHooks/useDataPicker/useDataPicker";
 import useErrors from "../../../CustomHooks/useErrors/useErrors";
@@ -11,6 +11,8 @@ import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 import { toast } from "react-toastify";
 
 const LoginAuthentication = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [toggle, toggleHandler] = useToggle();
   const {isLoading, setIsLoading} = useNewsListing();
   const [data, , dataHandler, reset] = useDataPicker({
@@ -82,10 +84,11 @@ const LoginAuthentication = () => {
         toast.success(`Welcome back ${customUser}!`,{
           position:'top-right'
         })
+        navigate(location.state?.from || '/', { replace: true });
         // reset the field
         reset();
         // reset validation 
-        restErrorHandler()
+        restErrorHandler();
         return;
       } else {
         return toast.error(result.error)

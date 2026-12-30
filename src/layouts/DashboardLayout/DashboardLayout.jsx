@@ -1,7 +1,7 @@
 import React, { lazy, Suspense } from "react";
 import { FaHome, FaBookmark, FaShareAlt, FaBookOpen } from "react-icons/fa";
 
-import demo from "../../assets/techSciHero.webp";
+import demo from "../../assets/noNews.gif";
 
 import DashboardSidebar from "../../components/DashboardItems/DashboardSidebar/DashboardSidebar";
 
@@ -133,7 +133,7 @@ const DashboardLayout = () => {
           >
             {/* Profile cover photo */}
             <div
-              className="
+              className={`
                 relative w-full
                 h-36 3xs:h-40 2xs:h-52
                 xs:h-60 sm:h-72 md:h-80
@@ -141,7 +141,7 @@ const DashboardLayout = () => {
                 rounded-lg 3xs:rounded-xl
                 border border-white/10
                 overflow-hidden shadow-2xl
-              "
+              `}
             >
               <img
                 className="
@@ -186,7 +186,7 @@ const DashboardLayout = () => {
               >
                 {/* Profile picture */}
                 <div
-                  className="
+                  className={`
                     w-14 h-14
                     3xs:w-16 3xs:h-16
                     2xs:w-24 2xs:h-24
@@ -196,10 +196,15 @@ const DashboardLayout = () => {
                     shrink-0
                     rounded-full
                     border-2 sm:border-4
-                    border-blue-500
+                    ${currentUser?.photoURL ? 
+                    'border-blue-500'
+                    :
+                    ''
+                    }
+                    
                     overflow-hidden
                     shadow-xl
-                  "
+                  `}
                 >
                   <img
                     className="w-full h-full object-cover"

@@ -91,7 +91,7 @@ const deleteUserHandler = (password) => {
         return { success: true };
         })
       .catch((error) => {
-        // An error occurre
+        // An error occurred
       return { success: false, error: error.message, code: error.code };
       });
 };

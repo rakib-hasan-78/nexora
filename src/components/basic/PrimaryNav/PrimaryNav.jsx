@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router';
 import { useAuth } from '../../../contexts/AuthContext/AuthContext';
+import ProtectedRouter from './../../../router/ProtectedRouter/ProtectedRouter';
 
 const PrimaryNav = () => {
     const {currentUser} = useAuth();
@@ -60,8 +61,8 @@ const PrimaryNav = () => {
             >
             sports
             </NavLink>
-            {
-            currentUser &&
+            
+            {/* currentUser && */}
             <NavLink
             to={`/auth/dashboard`}
             className={({isActive})=>
@@ -72,7 +73,8 @@ const PrimaryNav = () => {
             >
             dashboard
             </NavLink>
-            }
+            
+            
 
             <NavLink
             className={({isActive})=>
