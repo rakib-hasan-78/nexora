@@ -67,19 +67,33 @@ const logOutHandler = () => {
 };
 // ** delete user
 
-const deleteUserHandler = () => {
+const deleteUserHandler = (password) => {
   const user = auth.currentUser;
-
-  return deleteUser(user)
-    .then(() => {
-      // User deleted.
-      return { success: true };
+  if (!user) {
+    return Promise.resolve({
+      success: false,
+      error:'account is not authenticated!'
     })
-    .catch((error) => {
-      // An error occurred
-      // ...
+  }
+
+  const credential = EmailAuthProvider.credential(
+    user.email,
+    password
+  )
+
+  return reauthenticateWithCredential(user, credential)
+        .then(()=>{
+          return deleteUser(user)
+        })
+        
+        .then(() => {
+        // User deleted.
+        return { success: true };
+        })
+      .catch((error) => {
+        // An error occurre
       return { success: false, error: error.message, code: error.code };
-    });
+      });
 };
 
 // image upload handler
