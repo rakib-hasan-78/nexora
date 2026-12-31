@@ -6,6 +6,7 @@ import useDataPicker from '../../../CustomHooks/useDataPicker/useDataPicker';
 import validator from './../../../validation/validator/validator';
 import { toast } from 'react-toastify';
 import useNewsListing from '../../../CustomHooks/useNewsListing/useNewsListing';
+import ProtectedAction from '../../ProtectedAction/ProtectedAction';
 const CTA = () => {
     // custom hook for loading
     const {isLoading, setIsLoading} = useNewsListing()
@@ -91,6 +92,7 @@ const CTA = () => {
             </div>
             <div className='3xs:w-full  lg:w-5/12 border-amber-50 lg:py-6 flex flex-col space-y-2.5'>
                 <h4 className='text-slate-200 3xs:text-xs lg:text-base'>subscribe to newsletter</h4>
+                <ProtectedAction>
                 <form
                 onSubmit={onSubmitHandler}
                  action="#">
@@ -118,6 +120,7 @@ const CTA = () => {
                     </button>
                     </div>
                 </form>
+                </ProtectedAction>
                 {
                     errors.email &&
 

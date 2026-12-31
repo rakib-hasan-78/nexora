@@ -6,6 +6,7 @@ import Rating from './../Rating/Rating';
 import { MdRemoveRedEye } from "react-icons/md";
 import { useCustomData } from "../../../CustomHooks/CustomData/CustomData";
 import { toast } from "react-toastify";
+import ProtectedAction from './../../ProtectedAction/ProtectedAction';
 
 const Card = ({ data, styleClass }) => {
   ;
@@ -82,6 +83,7 @@ const Card = ({ data, styleClass }) => {
           </div>
         </div>
         <div className="3xs:w-2/12 lg:w-3/12 flex 3xs:flex-col lg:flex-row  3xs:items-start lg:items-center justify-end z-30 3xs:-space-y-4 lg:space-y-0 ">
+        <ProtectedAction>
           <button
           onClick={bookmarkDataHandler}
            className={`btn btn-circle bg-transparent border-none shadow-none transition ease-in delay-100 ${isMatched ?
@@ -91,11 +93,15 @@ const Card = ({ data, styleClass }) => {
            } cursor-pointer`}>
             <CiBookmark />
           </button>
+        </ProtectedAction>
+
+        <ProtectedAction>
           <button
           onClick={shareDataHandler} 
           className="btn btn-circle bg-transparent border-none shadow-none text-stone-300 cursor-pointer">
             <CiShare2 />
           </button>
+        </ProtectedAction>
         </div>
       </div>
       {/* card body */}

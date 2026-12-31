@@ -5,6 +5,8 @@ import Copyright from './../../basic/Copyright/Copyright';
 import FooterLargeImage from './../../basic/FooterLargeImage/FooterLargeImage';
 import useConfigLayout from '../../../CustomHooks/useConfigLayout/useConfigLayout';
 
+
+
 const Footer = () => {
   const {isGetConfig} = useConfigLayout();
   const isCta = isGetConfig('isCta');
@@ -16,7 +18,9 @@ const Footer = () => {
         {
         isCta &&
         <section className='3xs:w-11/12 lg:w-9/12 mx-auto'>
+        
         <CTA />
+       
         </section>
         }
         {
