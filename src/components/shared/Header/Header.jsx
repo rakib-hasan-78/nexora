@@ -11,6 +11,9 @@ import { useAuth } from "../../../contexts/AuthContext/AuthContext";
 import UserInfo from "../../basic/UserInfo/UserInfo";
 import { AdhesiveContainer } from "@adhesivejs/react";
 import navLogo from "../../../assets/nav-log.png";
+import { HiBars3BottomLeft, HiOutlineXMark } from "react-icons/hi2";
+import useToggle from "./../../../CustomHooks/useToggle/useToggle";
+import MobileNav from "../../basic/MobileNav/MobileNav";
 const Header = () => {
   const { currentUser } = useAuth();
   const { isGetConfig } = useConfigLayout();
@@ -19,6 +22,7 @@ const Header = () => {
   const marqueeNews = isGetConfig("marqueeNews");
   const headerLogoSection = isGetConfig("headerLogoSection");
   const primaryNav = isGetConfig("primaryNav");
+  const [toggle, toggleHandler] = useToggle();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -73,18 +77,38 @@ const Header = () => {
                   : "my-6 bg-transparent"
               }`}
             >
+              <nav className="lg:hidden w-full">
+                {/* Hamburger Trigger Button */}
+                <button
+                  onClick={toggleHandler}
+                  type="button"
+                  aria-label="Menu"
+                  className="p-2.5 rounded-xl bg-white/70 border border-neutral-200/80 text-neutral-700 shadow-xs cursor-pointer"
+                >
+                  {toggle ? (
+                    <HiOutlineXMark />
+                  ) : (
+                    <HiBars3BottomLeft className="w-5 h-5" />
+                  )}
+                </button>
+                {
+                  toggle &&
+                  <MobileNav
+                   isOpen={toggle}
+                    onClose={toggleHandler}
+                   />
+                }
+              </nav>
               <nav className="flex-1 h-20 py-2 3xs:hidden lg:flex items-center justify-end text-neutral-700/65 font-light">
-              {
-                isStuck &&
-                <div className="">
-                  <figure className="w-24">
-                  <Link to={'/'}>
-                    <img src={navLogo} alt="nav-logo" />
-                  </Link>
-                  </figure>
-                </div>
-
-              }
+                {isStuck && (
+                  <div className="">
+                    <figure className="w-24">
+                      <Link to={"/"}>
+                        <img src={navLogo} alt="nav-logo" />
+                      </Link>
+                    </figure>
+                  </div>
+                )}
                 <PrimaryNav />
               </nav>
 
