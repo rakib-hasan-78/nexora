@@ -3,43 +3,33 @@ import { useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../contexts/AuthContext/AuthContext';
 
 const ProtectedAction = ({ children }) => {
-    
-    const { currentUser, authLoading } = useAuth();
-    const navigate = useNavigate();
-    const location = useLocation();
 
-    // checking target element
-    const isForm = children.type === 'form';
+    const {currentUser, authLoading} = useAuth(),
+          location = useLocation(),
+          navigate = useNavigate(); 
 
-    // determining event type
-    const eventType = isForm ? 'onSubmit' : 'onClick';
+    const isForm = children.type === 'form',
+          eventType = isForm ? 'onSubmit' : 'onClick',
+          regularHandler = children.props[eventType];
 
-    // getting original handler
-    const originalHandler = children.props[eventType];
-
-    // protected action handler
-    const actionHandler = (e) => {
+    const actionHandler = e =>{
         e.preventDefault();
-
         if (authLoading) return;
-
-        if (!currentUser?.email) {
-            navigate('/auth/login', {
-                state: { from: location.pathname },
-                replace: true
-            });
+        if (!currentUser.email) {
+            navigate('/auth/login',{
+                state: {from:location.pathname},
+                replace:true, 
+            })
             return;
         }
-
-        originalHandler?.(e);
-    };
-
+        regularHandler?.(e);
+    }
     return React.cloneElement(children, {
-        [eventType]: actionHandler,
+        [eventType] : actionHandler,
         ...(isForm ? {} : {
             disabled: children.props.disabled || authLoading
         })
-    });
+    })
 };
 
 export default ProtectedAction;
